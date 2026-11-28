@@ -45,6 +45,11 @@ class Params:
     # Registrasi hanya memakai fitur di area tanah (bawah gambar). Homografi
     # mengasumsikan satu bidang datar; mencampur gedung + tanah menggeser ROI.
     ground_feature_frac: float = 0.45   # 0 = pakai seluruh citra
+    # Snap tepi slot ke garis marka putih setelah registrasi.
+    use_snap: bool = True
+    snap_v_thresh: int = 195            # HSV V minimal marka putih
+    snap_s_thresh: int = 70             # HSV S maksimal marka putih
+    snap_search: int = 45               # jendela pencarian garis (piksel)
 
     # --- Tahap 1: pra-pemrosesan ---
     use_blur: bool = True

@@ -15,6 +15,7 @@ from .config import Params
 from .registration import (match_homography, to_gray, transform_slots,
                            warp_image, warp_valid_mask)
 from .segment import binarize, clean_mask, difference
+from .snap import snap_slots
 from .texture import classify_texture_slot, occupied_mask
 
 
@@ -133,12 +134,16 @@ def detect_scene(current_bgr, scene, p: Params, match=None):
             )
         H = match.homography
         slots = transform_slots(slots, H)
+        if p.use_snap:
+            slots = snap_slots(current, slots, p)
         valid = warp_valid_mask(H, target)
         if p.use_median:
             valid = cv2.bitwise_and(valid, warp_image(base_valid, H, target))
         result = _run(current, base_bgr, slots, p, valid)
         result["registration"] = match.as_dict()
     else:
+        if p.use_snap:
+            slots = snap_slots(current, slots, p)
         result = _run(current, base_bgr, slots, p, base_valid)
         result["registration"] = None
 
