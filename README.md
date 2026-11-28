@@ -3,15 +3,22 @@
 Tugas Besar Pengolahan Citra Digital - Kelompok **KASKOS**, Kelas RB
 (IF25-40410), Program Studi Teknik Informatika, Institut Teknologi Sumatera.
 
-Pipeline: **pencocokan adegan (SIFT+RANSAC) -> registrasi homografi ->
-pra-pemrosesan (blur + CLAHE) -> background subtraction (median refs) ->
-thresholding Otsu -> morfologi -> klasifikasi per ROI slot** -> status tiap
-slot (kosong/terisi), jumlah slot kosong, masker, dan overlay.
+Pipeline utama (**metode usulan, tanpa latar**):
+**pencocokan adegan (SIFT+RANSAC) -> registrasi homografi untuk memindahkan
+ROI -> klasifikasi tekstur/tepi/warna di dalam slot** -> status tiap slot
+(kosong/terisi), jumlah slot kosong, masker, dan overlay.
+
+Pipeline pembanding (**background subtraction**): pencocokan adegan ->
+registrasi latar -> blur + CLAHE -> selisih latar -> Otsu -> morfologi ->
+rasio piksel per ROI. Ini tetap tersedia untuk perbandingan/ablasi.
 
 Foto lapangan diambil **handheld** dengan ponsel (HEIC, 4032x3024, 4:3) dari
-banyak sudut. Karena kamera tidak tetap, sistem **tidak** memakai satu
-`roi.json` global. Setiap sudut pandang adalah satu **adegan** dengan database
-sendiri.
+banyak sudut, dan foto kosong tidak selalu sejajar. Karena itu:
+- setiap sudut pandang adalah satu **adegan** dengan database sendiri;
+- metode usulan **tidak membutuhkan foto kosong** untuk menilai slot, hanya
+  ROI yang dipindahkan dengan registrasi;
+- background subtraction tetap disediakan sebagai pembanding dan akan gagal
+  bila latar tidak sejajar (ini justru bahan analisis ablasi).
 
 ---
 
@@ -24,7 +31,8 @@ src/
     registration.py  # SIFT + homografi RANSAC, warp, transformasi ROI
     database.py      # database adegan, build latar median, match foto
     segment.py       # background subtraction, Otsu, morfologi
-    classify.py      # rasio piksel kendaraan -> kosong/terisi
+    classify.py      # rasio piksel kendaraan (mode bgsub) -> kosong/terisi
+    texture.py       # klasifikasi tekstur/tepi/warna (mode tanpa latar)
     roi.py           # ROI kotak/poligon + overlay
     pipeline.py      # rangkaian tahap + deteksi per adegan
     evaluate.py      # baseline vs usulan vs ablasi, sensitivitas, kasus gagal
@@ -128,24 +136,27 @@ dengan pesan "perlu foto latar baru".
 | Tahap | Konsep | Berkas |
 |---|---|---|
 | 0. Pencocokan adegan | SIFT + rasio Lowe + RANSAC, inlier terbanyak | `registration.py`, `database.py` |
-| 0. Registrasi | homografi, warpPerspective, valid mask | `registration.py` |
+| 0. Registrasi | homografi, warpPerspective, transformasi ROI | `registration.py` |
 | 1. Pra-pemrosesan | resize 4:3, grayscale, Gaussian blur, CLAHE | `preprocess.py` |
-| 2. Segmentasi | background subtraction, median banyak refs | `segment.py`, `database.py` |
-| 3. Binerisasi | thresholding Otsu | `segment.py` |
-| 4. Pembersihan | morfologi opening + closing | `segment.py` |
-| 5. Klasifikasi | rasio piksel kendaraan dalam ROI kotak/poligon | `classify.py`, `roi.py` |
+| 2. Klasifikasi tanpa latar (usulan) | tekstur lokal (std blok), tepi Canny, warna HSV | `texture.py` |
+| 3. Segmentasi pembanding | background subtraction, median banyak refs | `segment.py`, `database.py` |
+| 4. Binerisasi pembanding | thresholding Otsu | `segment.py` |
+| 5. Pembersihan pembanding | morfologi opening + closing | `segment.py` |
+| 6. Klasifikasi pembanding | rasio piksel kendaraan dalam ROI kotak/poligon | `classify.py`, `roi.py` |
 
 ## Versi percobaan (`src/config.py`)
 
 | Nama | Isi |
 |---|---|
-| `baseline` | satu frame latar, **tanpa** registrasi/pra-proses/morfologi |
-| `usulan` | registrasi + latar median + blur + CLAHE + Otsu + morfologi |
-| `ablasi_tanpa_registrasi` | usulan tanpa penyelarasan latar |
-| `ablasi_tanpa_median` | latar = satu frame kanonik (bukan median) |
+| `baseline` | background subtraction satu frame, tanpa registrasi/pra-proses/morfologi |
+| `usulan` | registrasi ROI + klasifikasi tekstur/tepi/warna (tanpa latar) |
+| `pembanding_bgsub` | background subtraction penuh (registrasi + median + blur + CLAHE + morfologi) |
+| `ablasi_tanpa_registrasi` | usulan tanpa penyelarasan ROI |
+| `ablasi_tanpa_tepi` | usulan tanpa fitur tepi |
+| `ablasi_tanpa_warna` | usulan tanpa fitur warna |
+| `ablasi_tanpa_median` | background subtraction dengan satu frame kanonik |
 | `ablasi_tanpa_clahe` | usulan tanpa CLAHE |
 | `ablasi_tanpa_blur` | usulan tanpa Gaussian blur |
-| `ablasi_tanpa_morfologi` | usulan tanpa opening/closing |
 
 Semua parameter terpusat di `Params` (`src/config.py`). Menambah versi baru
 cukup menambah preset di `VERSIONS`.
@@ -158,7 +169,7 @@ cukup menambah preset di `VERSIONS`.
   TP/FP/FN/TN, jumlah slot, jumlah citra, jumlah ditolak.
 - `results.md` - tabel baseline vs usulan vs ablasi, confusion matrix,
   sensitivitas ambang, rekognisi adegan, daftar kasus gagal.
-- `sensitivity.csv` - akurasi/precision/recall/F1 vs ambang rasio (usulan).
+- `sensitivity.csv` - akurasi/precision/recall/F1 vs ambang skor (usulan).
 - `failures.csv` - slot salah klasifikasi dan foto ditolak.
 - `per_image.json` - prediksi per citra tiap versi.
 - `overlays/` - overlay metode usulan (opsional `--save-overlays`).

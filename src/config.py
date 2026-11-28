@@ -18,8 +18,10 @@ from dataclasses import dataclass
 # 1280x960 = rasio 4:3, sama dengan rasio kamera/lensa ponsel (tidak memelintir).
 TARGET_SIZE = (1280, 960)
 
-# Ambang rasio yang disapu pada analisis sensitivitas (level slot).
-SENSITIVITY_THRESHOLDS = (0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.60)
+# Ambang skor yang disapu pada analisis sensitivitas (level slot).
+# Berlaku untuk ambang rasio (bgsub) maupun skor tekstur.
+SENSITIVITY_THRESHOLDS = (0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45,
+                          0.50, 0.55, 0.60, 0.65, 0.70)
 
 
 @dataclass(frozen=True)
@@ -57,18 +59,38 @@ class Params:
     morph_kernel: int = 5               # kernel elips 5x5
 
     # --- Tahap 5: klasifikasi per ROI ---
-    ratio_threshold: float = 0.30       # rasio piksel kendaraan >= ambang -> "terisi"
+    #   "bgsub"   = selisih dengan latar (butuh ref kosong sejajar)
+    #   "texture" = tekstur/tepi/warna di dalam ROI (tanpa latar)
+    classifier: str = "texture"
+    ratio_threshold: float = 0.30       # ambang rasio piksel (mode bgsub)
+
+    # --- Klasifikasi tekstur/warna (mode "texture") ---
+    use_edge: bool = True
+    edge_low: int = 60
+    edge_high: int = 160
+    use_color: bool = True
+    sat_thresh: int = 90                # HSV S (0..255) > ambang = berwarna
+    dark_thresh: int = 55               # HSV V < ambang = gelap
+    bright_thresh: int = 205            # HSV V > ambang = sangat terang
+    texture_block: int = 16             # ukuran blok untuk std lokal
+    flat_weight: float = 1.2            # bobot flatness (bodi halus)
+    edge_weight: float = 0.8            # bobot "sedikit tepi"
+    color_weight: float = 0.6
+    bright_weight: float = 0.7
+    dark_weight: float = 0.5
+    texture_threshold: float = 0.50     # skor >= ambang -> "terisi"
 
 
 # --------------------------------------------------------------------------- #
 # Preset versi percobaan
 # --------------------------------------------------------------------------- #
-# Usulan: registrasi + latar median + blur + CLAHE + Otsu + morfologi.
-PROPOSED = Params()
+# Usulan: registrasi ROI + klasifikasi tekstur/warna (tanpa latar).
+PROPOSED = Params(classifier="texture")
 
-# Baseline klasik: satu frame latar, tanpa registrasi, tanpa pra-pemrosesan,
-# tanpa morfologi. Tetap memakai Otsu agar perbandingan adil di tahap binerisasi.
+# Baseline klasik: background subtraction satu frame, tanpa registrasi,
+# tanpa pra-pemrosesan, tanpa morfologi.
 BASELINE = Params(
+    classifier="bgsub",
     use_registration=False,
     use_median=False,
     use_blur=False,
@@ -76,21 +98,28 @@ BASELINE = Params(
     use_morph=False,
 )
 
-# Ablasi: hilangkan satu tahap dari metode usulan.
-ABL_NO_REGISTRATION = Params(use_registration=False)
-ABL_NO_MEDIAN = Params(use_median=False)
-ABL_NO_CLAHE = Params(use_clahe=False)
-ABL_NO_BLUR = Params(use_blur=False)
-ABL_NO_MORPH = Params(use_morph=False)
+# Pembanding: background subtraction penuh (registrasi + median + blur + CLAHE
+# + morfologi). Berguna untuk menunjukkan keterbatasan bila ref tidak sejajar.
+BGSUB = Params(classifier="bgsub")
+
+# Ablasi metode usulan (texture): hilangkan registrasi / fitur tertentu.
+ABL_NO_REGISTRATION = Params(classifier="texture", use_registration=False)
+ABL_NO_EDGE = Params(classifier="texture", use_edge=False)
+ABL_NO_COLOR = Params(classifier="texture", use_color=False)
+ABL_NO_CLAHE = Params(classifier="texture", use_clahe=False)
+ABL_NO_BLUR = Params(classifier="texture", use_blur=False)
+ABL_NO_MEDIAN = Params(classifier="bgsub", use_median=False)
 
 VERSIONS = {
     "baseline": BASELINE,
     "usulan": PROPOSED,
+    "pembanding_bgsub": BGSUB,
     "ablasi_tanpa_registrasi": ABL_NO_REGISTRATION,
+    "ablasi_tanpa_tepi": ABL_NO_EDGE,
+    "ablasi_tanpa_warna": ABL_NO_COLOR,
     "ablasi_tanpa_median": ABL_NO_MEDIAN,
     "ablasi_tanpa_clahe": ABL_NO_CLAHE,
     "ablasi_tanpa_blur": ABL_NO_BLUR,
-    "ablasi_tanpa_morfologi": ABL_NO_MORPH,
 }
 
 # Urutan tampilan tabel evaluasi (baseline dan usulan di depan).

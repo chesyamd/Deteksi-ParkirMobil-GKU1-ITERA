@@ -392,7 +392,7 @@ def _md_table(results):
 
 def _md_sensitivity(rows):
     out = [
-        "| Ambang rasio | Akurasi | Precision (makro) | Recall (makro) | F1 (makro) |",
+        "| Ambang skor/rasio | Akurasi | Precision (makro) | Recall (makro) | F1 (makro) |",
         "|---|---|---|---|---|",
     ]
     for r in rows:

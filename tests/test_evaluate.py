@@ -99,9 +99,10 @@ def test_run_evaluate_menghasilkan_semua_keluaran(eval_setup):
     with open(out / "results.csv", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     versions = {r["version"] for r in rows}
-    assert {"baseline", "usulan", "ablasi_tanpa_registrasi",
-            "ablasi_tanpa_median", "ablasi_tanpa_clahe",
-            "ablasi_tanpa_blur", "ablasi_tanpa_morfologi"} <= versions
+    assert {"baseline", "usulan", "pembanding_bgsub",
+            "ablasi_tanpa_registrasi", "ablasi_tanpa_tepi",
+            "ablasi_tanpa_warna", "ablasi_tanpa_median",
+            "ablasi_tanpa_clahe", "ablasi_tanpa_blur"} <= versions
     assert all("n_rejected" in r for r in rows)
 
     with open(out / "sensitivity.csv", newline="", encoding="utf-8") as f:

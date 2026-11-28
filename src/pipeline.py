@@ -15,6 +15,7 @@ from .config import Params
 from .registration import (match_homography, to_gray, transform_slots,
                            warp_image, warp_valid_mask)
 from .segment import binarize, clean_mask, difference
+from .texture import classify_texture_slot, occupied_mask
 
 
 def detect(current_bgr, reference_gray, slots, p: Params, valid_mask=None):
@@ -54,6 +55,28 @@ def _scaled_slots(slots, sx, sy):
         return slots
     H = np.array([[sx, 0, 0], [0, sy, 0], [0, 0, 1]], dtype=np.float64)
     return transform_slots(slots, H)
+
+
+def _run(current_bgr, reference_bgr, slots, p: Params, valid_mask=None):
+    """Jalankan klasifikasi sesuai ``p.classifier``."""
+    if p.classifier == "texture":
+        states = [classify_texture_slot(current_bgr, s, p) for s in slots]
+        mask = occupied_mask(current_bgr.shape, states)
+        free = sum(1 for s in states if s["status"] == "kosong")
+        return {
+            "states": states,
+            "mask": mask,
+            "diff": None,
+            "threshold": float(p.texture_threshold),
+            "free": free,
+            "total": len(states),
+            "recognized": True,
+            "classifier": "texture",
+        }
+    reference_gray = to_gray(reference_bgr)
+    result = detect(current_bgr, reference_gray, slots, p, valid_mask)
+    result["classifier"] = "bgsub"
+    return result
 
 
 def _unrecognized(reason, match=None):
@@ -97,26 +120,26 @@ def detect_scene(current_bgr, scene, p: Params, match=None):
     base_bgr = bg if p.use_median else can
     base_valid = scene_valid if p.use_median else np.full(scene_valid.shape, 255, np.uint8)
 
+    # Registrasi hanya memindahkan ROI/latar ke kerangka foto uji. Mode tekstur
+    # tidak membutuhkan latar, tetapi tetap butuh ROI yang sudah sejajar.
     if p.use_registration:
         if match is None or match.homography is None:
             match = match_homography(to_gray(can), to_gray(current), p)
         if not match.success:
             return _unrecognized(
-                f"registrasi latar ke foto gagal ({match.reason}); "
+                f"registrasi ROI ke foto gagal ({match.reason}); "
                 "perlu foto latar baru untuk sudut ini",
                 match=None,
             )
         H = match.homography
-        bg_aligned = warp_image(base_bgr, H, target)
+        slots = transform_slots(slots, H)
         valid = warp_valid_mask(H, target)
         if p.use_median:
             valid = cv2.bitwise_and(valid, warp_image(base_valid, H, target))
-        slots = transform_slots(slots, H)
-        reference = to_gray(bg_aligned)
-        result = detect(current, reference, slots, p, valid)
+        result = _run(current, base_bgr, slots, p, valid)
         result["registration"] = match.as_dict()
     else:
-        result = detect(current, to_gray(base_bgr), slots, p, base_valid)
+        result = _run(current, base_bgr, slots, p, base_valid)
         result["registration"] = None
 
     result["scene_id"] = scene.id
