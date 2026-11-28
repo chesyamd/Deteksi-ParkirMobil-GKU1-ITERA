@@ -107,6 +107,14 @@ def _copy_images(sources, target_dir: Path, manifest, label: str):
     return copied
 
 
+def _scene_id_from_folder(folder_name: str):
+    """``gku1_gedung_kosong`` -> ``gku1_gedung``."""
+    name = folder_name.strip()
+    if name.lower().endswith("_kosong"):
+        name = name[:-len("_kosong")]
+    return name or folder_name
+
+
 def _write_scene_json(scene_dir: Path, scene_id: str):
     path = scene_dir / "scene.json"
     if path.exists():
@@ -165,7 +173,7 @@ def main(argv=None):
         if not imgs:
             print(f"  lewati {folder.name}: tidak ada foto")
             continue
-        scene_id = folder.name
+        scene_id = _scene_id_from_folder(folder.name)
         scene_dir = DB_DIR / scene_id
         refs_dir = scene_dir / "refs"
         print(f"\nAdegan '{scene_id}' ({len(imgs)} foto):")
@@ -200,15 +208,21 @@ def main(argv=None):
 
     print("\n=== LANGKAH BERIKUTNYA ===")
     if total_refs and built:
-        first_scene = scene_folders[0].name
-        print("1. Tandai slot parkir pada foto kanonik (jendela OpenCV akan terbuka):")
+        scenes = sorted(p.name for p in DB_DIR.iterdir()
+                        if p.is_dir() and (p / "canonical.jpg").exists())
+        print("Adegan siap dipakai:")
+        for s in scenes:
+            print(f"  - {s}")
+        first_scene = scenes[0] if scenes else "gku1_gedung_a"
+        print("\n1. Tandai slot parkir pada foto kanonik (jendela OpenCV akan terbuka):")
         print(f"   python tools/roi_editor.py data/database/{first_scene}/canonical.jpg "
               f"--shape polygon --out data/database/{first_scene}/roi.json")
         print("   (klik kiri = titik sudut, klik kanan = tutup slot, ESC = selesai)")
-        print("2. Cek hasil ROI:")
+        print("   Ulangi untuk setiap adegan di atas.")
+        print("\n2. Cek hasil ROI:")
         print(f"   python tools/preview_roi.py --image data/database/{first_scene}/canonical.jpg "
               f"--roi data/database/{first_scene}/roi.json --out data/outputs/roi_preview.jpg")
-        print("3. Isi data/ground_truth/ground_truth.csv untuk foto uji,")
+        print("\n3. Isi data/ground_truth/ground_truth.csv untuk foto uji,")
         print("   lalu jalankan evaluasi:")
         print("   python -m src.evaluate --database data/database --images data/raw "
               "--gt data/ground_truth/ground_truth.csv --out data/outputs --save-overlays")

@@ -323,7 +323,20 @@ class SceneDatabase:
 # CLI
 # --------------------------------------------------------------------------- #
 def _cmd_build(args):
-    db = SceneDatabase(args.database, size=_parse_size(args.size), autoload=False)
+    from dataclasses import replace as _replace
+
+    base = Params()
+    p = _replace(
+        base,
+        sift_features=args.sift_features,
+        sift_ratio=args.sift_ratio,
+        ransac_thresh=args.ransac_thresh,
+        min_good_matches=args.min_good_matches,
+        min_inliers=args.min_inliers,
+        min_inlier_ratio=args.min_inlier_ratio,
+    )
+    db = SceneDatabase(args.database, params=p, size=_parse_size(args.size),
+                       autoload=False)
     results = db.build()
     if not results:
         print(f"Tidak ada adegan di {db.root}. Buat folder "
@@ -371,6 +384,12 @@ def main(argv=None):
     b = sub.add_parser("build", help="bangun latar median tiap adegan")
     b.add_argument("--database", default="data/database")
     b.add_argument("--size", default=f"{TARGET_SIZE[0]}x{TARGET_SIZE[1]}")
+    b.add_argument("--sift-features", type=int, default=4000)
+    b.add_argument("--sift-ratio", type=float, default=0.75)
+    b.add_argument("--ransac-thresh", type=float, default=3.0)
+    b.add_argument("--min-good-matches", type=int, default=10)
+    b.add_argument("--min-inliers", type=int, default=30)
+    b.add_argument("--min-inlier-ratio", type=float, default=0.15)
     b.set_defaults(func=_cmd_build)
 
     l = sub.add_parser("list", help="daftar adegan siap pakai")
