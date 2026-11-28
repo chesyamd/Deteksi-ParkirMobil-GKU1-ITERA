@@ -32,9 +32,15 @@
 3.4 Pembangunan latar median (SIFT+homografi antar-refs).
 3.5 Pencocokan foto uji ke adegan + penolakan foto tak dikenal.
 3.6 Registrasi latar ke foto uji dan transformasi ROI.
-3.7 Pra-pemrosesan, segmentasi, morfologi.
-3.8 Klasifikasi slot berbasis rasio piksel.
-3.9 Baseline, metode usulan, dan skenario ablasi (tabel TODO).
+3.7 Pra-pemrosesan, segmentasi, morfologi (jalur pembanding bgsub).
+3.8 Klasifikasi slot:
+    - metode usulan: tekstur lokal (std blok), tepi Canny, warna HSV,
+      skor gabungan tanpa latar;
+    - pembanding: rasio piksel kendaraan (background subtraction).
+    Jelaskan alasan memilih metode tanpa latar: foto handheld, sudut tidak
+    identik, dan tidak selalu ada foto kosong yang sejajar.
+3.9 Baseline (bgsub satu frame), metode usulan (tekstur tanpa latar),
+    pembanding (bgsub penuh), dan skenario ablasi (tabel TODO).
 3.10 Parameter (rujuk `src/config.py`) dan alasan pemilihan.
 3.11 Metrik dan protokol evaluasi.
 

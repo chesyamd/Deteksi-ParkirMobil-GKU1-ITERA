@@ -10,6 +10,9 @@ Daftar ini sengaja dipisahkan dari kode. Kerjakan setelah foto tersedia.
 - [ ] Isi `scene.json` tiap adegan (waktu, cuaca, kamera, catatan).
 - [ ] Build database (`python -m src.database build`).
 - [ ] Kalibrasi ROI manual per adegan (`tools/roi_editor.py`).
+      ROI draf `gku1_gedung_a` hanya tebakan; perbaiki sebelum evaluasi resmi.
+- [ ] Tentukan ambang `texture_threshold` final dari data asli
+      (lihat `sensitivity.csv`; sementara 0.25).
 - [ ] Cek ROI (`tools/preview_roi.py`).
 - [ ] Labeli `data/ground_truth/ground_truth.csv` (minimal 2 pelabel).
 - [ ] Catat kondisi pengambilan (protokol di `docs/protokol_pengambilan_foto.md`).
