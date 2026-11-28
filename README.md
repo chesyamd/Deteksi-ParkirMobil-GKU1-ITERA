@@ -174,12 +174,6 @@ ditolak dan dicatat, tidak ditebak.
   kode, tes, dan dokumen.
 - Data sintetis ada di `sandbox/` dan tidak di-commit.
 
-## Dokumen
-
-Kerangka dokumen ada di `docs/`: outline laporan 5 bab, template tabel hasil,
-protokol pengambilan foto, daftar bacaan, catatan progres mingguan, dan naskah
-video demo. Isi yang bertanda `TODO` wajib dilengkapi tim setelah data asli
-masuk.
 
 ## Tim
 
