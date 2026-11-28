@@ -1,5 +1,5 @@
-image,scene,slot_1,slot_2,slot_3,slot_4,slot_5
-IMG_3050.jpg,gku1_gedung_a,terisi,terisi,kosong,kosong,kosong
-IMG_3062.jpg,gku1_gedung_b,kosong,kosong,terisi,kosong,terisi
-IMG_3247.jpg,gku1_gedung_c,kosong,kosong,kosong,terisi,terisi
-IMG_3004.jpg,gku1_pohon_a,terisi,terisi,terisi,kosong,
+image,scene,slot_1,slot_2,slot_3,slot_4,slot_5,slot_6
+IMG_3050.jpg,gku1_gedung_a,terisi,terisi,kosong,kosong,kosong,
+IMG_3062.jpg,gku1_gedung_b,kosong,terisi,terisi,kosong,terisi,
+IMG_3247.jpg,gku1_gedung_c,kosong,kosong,kosong,terisi,terisi,terisi
+IMG_3004.jpg,gku1_pohon_a,terisi,terisi,terisi,terisi,,
