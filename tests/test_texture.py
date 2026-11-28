@@ -14,11 +14,12 @@ SLOT = {"name": "s", "points": [[10, 10], [290, 10], [290, 290], [10, 290]]}
 def _paving(seed=0):
     rng = np.random.default_rng(seed)
     img = np.full((H, W, 3), 80, np.uint8)
-    for y in range(0, H, 20):
-        for x in range(0, W, 20):
-            g = int(rng.integers(55, 105))
-            cv2.rectangle(img, (x, y), (x + 18, y + 18), (g, g, g), -1)
-    return img
+    for y in range(0, H, 12):
+        for x in range(0, W, 12):
+            g = int(rng.integers(45, 115))
+            cv2.rectangle(img, (x, y), (x + 10, y + 10), (g, g, g), -1)
+    noise = rng.normal(0, 14, (H, W, 1)).repeat(3, axis=2)
+    return np.clip(img.astype(np.float32) + noise, 0, 255).astype(np.uint8)
 
 
 def _car_on_paving():

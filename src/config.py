@@ -78,7 +78,7 @@ class Params:
     color_weight: float = 0.6
     bright_weight: float = 0.7
     dark_weight: float = 0.5
-    texture_threshold: float = 0.50     # skor >= ambang -> "terisi"
+    texture_threshold: float = 0.25     # skor >= ambang -> "terisi"
 
 
 # --------------------------------------------------------------------------- #

@@ -493,9 +493,9 @@ def run_evaluate(args):
 
     recognition = _scene_recognition(records)
     lines = ["# Hasil Evaluasi (level slot)", ""]
-    if "sandbox" in str(args.database).lower() or "sandbox" in str(args.images).lower():
-        lines += ["> **PERINGATAN:** hasil ini berasal dari data SINTETIS untuk "
-                  "smoke test. Jangan dilaporkan sebagai hasil penelitian.", ""]
+    if "sandbox" in str(args.database).lower():
+        lines += ["> **PERINGATAN:** database berasal dari folder `sandbox/` "
+                  "(data SINTETIS). Jangan dilaporkan sebagai hasil penelitian.", ""]
     lines += [
         "## Data",
         "",

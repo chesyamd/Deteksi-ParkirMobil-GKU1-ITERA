@@ -1,0 +1,44 @@
+{
+  "image_size": [
+    1280,
+    960
+  ],
+  "note": "DRAFT otomatis; perbaiki dengan tools/roi_editor.py",
+  "slots": [
+    {
+      "name": "slot_1",
+      "x": 130,
+      "y": 490,
+      "w": 205,
+      "h": 215
+    },
+    {
+      "name": "slot_2",
+      "x": 340,
+      "y": 490,
+      "w": 210,
+      "h": 215
+    },
+    {
+      "name": "slot_3",
+      "x": 555,
+      "y": 490,
+      "w": 210,
+      "h": 215
+    },
+    {
+      "name": "slot_4",
+      "x": 770,
+      "y": 490,
+      "w": 185,
+      "h": 215
+    },
+    {
+      "name": "slot_5",
+      "x": 960,
+      "y": 490,
+      "w": 155,
+      "h": 215
+    }
+  ]
+}
