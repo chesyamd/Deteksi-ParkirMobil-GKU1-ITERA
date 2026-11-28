@@ -51,10 +51,23 @@ def to_gray(img):
     return cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
 
-def detect_features(gray, nfeatures=4000):
-    """Deteksi keypoint + deskriptor SIFT."""
+def detect_features(gray, nfeatures=4000, min_y_frac=0.0):
+    """Deteksi keypoint + deskriptor SIFT.
+
+    ``min_y_frac`` > 0 membuang keypoint di atas fraksi tinggi tersebut.
+    Untuk parkiran, keypoint di area tanah (bawah) lebih tepat dipakai
+    menyelaraskan ROI daripada keypoint gedung/latar belakang: homografi
+    mengasumsikan satu bidang datar, sehingga mencampur gedung dan tanah
+    justru menggeser ROI.
+    """
     sift = cv2.SIFT_create(nfeatures=int(nfeatures))
-    keypoints, descriptors = sift.detectAndCompute(to_gray(gray), None)
+    gray = to_gray(gray)
+    keypoints, descriptors = sift.detectAndCompute(gray, None)
+    if min_y_frac > 0 and descriptors is not None and len(keypoints):
+        h = gray.shape[0]
+        keep = [i for i, k in enumerate(keypoints) if k.pt[1] >= h * min_y_frac]
+        keypoints = [keypoints[i] for i in keep]
+        descriptors = descriptors[keep] if keep else None
     return keypoints, descriptors
 
 
@@ -119,10 +132,11 @@ def match_homography_from_features(kp_src, des_src, kp_dst, des_dst, p: Params):
     )
 
 
-def match_homography(src, dst, p: Params):
+def match_homography(src, dst, p: Params, min_y_frac=None):
     """Deteksi fitur lalu hitung homografi sumber -> tujuan."""
-    kp_src, des_src = detect_features(src, p.sift_features)
-    kp_dst, des_dst = detect_features(dst, p.sift_features)
+    frac = p.ground_feature_frac if min_y_frac is None else min_y_frac
+    kp_src, des_src = detect_features(src, p.sift_features, frac)
+    kp_dst, des_dst = detect_features(dst, p.sift_features, frac)
     return match_homography_from_features(kp_src, des_src, kp_dst, des_dst, p)
 
 

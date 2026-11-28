@@ -42,6 +42,9 @@ class Params:
     min_good_matches: int = 10          # minimal pasangan fitur lolos ratio test
     min_inliers: int = 30               # minimal inlier agar adegan dianggap cocok
     min_inlier_ratio: float = 0.15      # minimal inlier/good matches
+    # Registrasi hanya memakai fitur di area tanah (bawah gambar). Homografi
+    # mengasumsikan satu bidang datar; mencampur gedung + tanah menggeser ROI.
+    ground_feature_frac: float = 0.45   # 0 = pakai seluruh citra
 
     # --- Tahap 1: pra-pemrosesan ---
     use_blur: bool = True
@@ -73,12 +76,14 @@ class Params:
     dark_thresh: int = 55               # HSV V < ambang = gelap
     bright_thresh: int = 205            # HSV V > ambang = sangat terang
     texture_block: int = 16             # ukuran blok untuk std lokal
-    flat_weight: float = 1.2            # bobot flatness (bodi halus)
-    edge_weight: float = 0.8            # bobot "sedikit tepi"
-    color_weight: float = 0.6
-    bright_weight: float = 0.7
-    dark_weight: float = 0.5
-    texture_threshold: float = 0.20     # skor >= ambang -> "terisi"
+    contrast_low: float = 0.13          # std intensitas -> skor 0 (khas kosong)
+    contrast_high: float = 0.25         # std intensitas -> skor 1 (khas terisi)
+    contrast_weight: float = 1.6        # bobot fitur kontras (utama)
+    use_flatness: bool = False          # fitur pendukung (default nonaktif)
+    flat_weight: float = 0.3
+    edge_weight: float = 0.3            # bobot "sedikit tepi"
+    color_weight: float = 0.3
+    texture_threshold: float = 0.50     # skor >= ambang -> "terisi"
 
 
 # --------------------------------------------------------------------------- #

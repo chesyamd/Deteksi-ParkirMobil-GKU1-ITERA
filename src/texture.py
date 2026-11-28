@@ -121,17 +121,34 @@ def slot_features(bgr, slot, p: Params):
     }
 
 
+def contrast_score(feats, p: Params):
+    """Skor utama: variasi intensitas dalam slot, dinormalisasi ke 0..1.
+
+    Slot kosong (paving seragam) punya std intensitas rendah; slot terisi
+    (bodi + kaca + bayangan) punya std tinggi. ``contrast_low`` dan
+    ``contrast_high`` adalah batas std (0..1) yang dipetakan ke 0..1.
+    """
+    std = feats.get("val_std", 0.0)
+    low, high = p.contrast_low, p.contrast_high
+    if high <= low:
+        return 0.0
+    return float(np.clip((std - low) / (high - low), 0.0, 1.0))
+
+
 def occupied_score(feats, p: Params):
-    """Skor 0..1; makin tinggi makin mungkin ada kendaraan."""
-    parts = [(p.flat_weight, feats.get("flatness", 0.0))]
+    """Skor 0..1; makin tinggi makin mungkin ada kendaraan.
+
+    Skor utama = ``contrast_score`` (paling diskriminatif pada data asli).
+    Fitur tepi/warna/kecerahan ditambahkan sebagai pendukung bila diaktifkan.
+    """
+    parts = [(p.contrast_weight, contrast_score(feats, p))]
     if p.use_edge:
-        # paving punya banyak tepi -> kontribusi terisi rendah bila tepi padat
         edge = feats.get("edge_density", 0.0)
         parts.append((p.edge_weight, float(np.clip(1.0 - edge / 0.35, 0.0, 1.0))))
     if p.use_color:
         parts.append((p.color_weight, feats.get("color_ratio", 0.0)))
-    parts.append((p.bright_weight, feats.get("bright_ratio", 0.0)))
-    parts.append((p.dark_weight, feats.get("dark_ratio", 0.0)))
+    if p.use_flatness:
+        parts.append((p.flat_weight, feats.get("flatness", 0.0)))
     total_w = sum(w for w, _ in parts)
     if total_w <= 0:
         return 0.0

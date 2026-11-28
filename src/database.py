@@ -55,7 +55,7 @@ class Scene:
     valid_mask: np.ndarray
     _keypoints: list = field(default=None, repr=False)
     _descriptors: np.ndarray | None = field(default=None, repr=False)
-    _feature_n: int = field(default=0, repr=False)
+    _feature_key: tuple = field(default=(), repr=False)
 
     @property
     def canonical_gray(self):
@@ -66,12 +66,17 @@ class Scene:
         return to_gray(self.background_bgr)
 
     def features(self, p: Params):
-        """Keypoint/deskriptor SIFT bingkai kanonik (di-cache)."""
-        if self._descriptors is None or self._feature_n != p.sift_features:
+        """Keypoint/deskriptor SIFT bingkai kanonik (di-cache).
+
+        Memakai filter area tanah agar registrasi menyelaraskan ROI di tanah,
+        bukan gedung/latar belakang.
+        """
+        key = (p.sift_features, round(p.ground_feature_frac, 3))
+        if self._descriptors is None or self._feature_key != key:
             self._keypoints, self._descriptors = detect_features(
-                self.canonical_gray, p.sift_features
+                self.canonical_gray, p.sift_features, p.ground_feature_frac
             )
-            self._feature_n = p.sift_features
+            self._feature_key = key
         return self._keypoints, self._descriptors
 
 
@@ -296,7 +301,8 @@ class SceneDatabase:
                               "`python -m src.database build`")
         img = _resize(image, self.size)
         gray = to_gray(img)
-        kp_test, des_test = detect_features(gray, p.sift_features)
+        kp_test, des_test = detect_features(gray, p.sift_features,
+                                            p.ground_feature_frac)
 
         best_scene, best_result = None, None
         for scene in self.scenes:
