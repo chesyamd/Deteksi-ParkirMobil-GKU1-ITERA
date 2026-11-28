@@ -28,6 +28,11 @@ data/outputs/*
 !data/source/.gitkeep
 !data/outputs/.gitkeep
 
+# Folder ramah-pengguna untuk menaruh foto: isi foto tidak di-commit.
+data/MULAI_DI_SINI/*/*
+!data/MULAI_DI_SINI/*/.gitkeep
+data/MULAI_DI_SINI/.manifest.json
+
 # Database adegan: foto ref + hasil build tidak di-commit; metadata/ROI di-commit.
 data/database/*/refs/*
 !data/database/*/refs/.gitkeep
