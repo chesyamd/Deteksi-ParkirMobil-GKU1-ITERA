@@ -29,6 +29,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 import cv2
+import numpy as np
 
 from .config import (SENSITIVITY_THRESHOLDS, VERSION_ORDER, VERSIONS, Params)
 from .database import IMAGE_EXT, SceneDatabase
@@ -69,7 +70,8 @@ def read_ground_truth(path):
         gt[image] = {
             k: _norm_label(v)
             for k, v in row.items()
-            if k and k not in {"image", "scene"} and str(v).strip() != ""
+            if k and k not in {"image", "scene"}
+            and v is not None and str(v).strip() != ""
         }
     return gt
 
@@ -85,7 +87,8 @@ def read_ground_truth_with_scene(path):
         labels = {
             k: _norm_label(v)
             for k, v in row.items()
-            if k and k not in {"image", "scene"} and str(v).strip() != ""
+            if k and k not in {"image", "scene"}
+            and v is not None and str(v).strip() != ""
         }
         gt[image] = {"scene": scene, "labels": labels}
     return gt

@@ -84,8 +84,17 @@ def main():
         st.markdown("---")
         st.header("Parameter")
         versi = st.selectbox("Versi metode", list(VERSIONS))
-        ambang = st.slider("Ambang rasio kendaraan", min_value=0.05,
-                           max_value=0.90, value=0.30, step=0.05)
+        is_texture = VERSIONS[versi].classifier == "texture"
+        if is_texture:
+            ambang = st.slider("Ambang skor tekstur", min_value=0.10,
+                               max_value=0.90, value=0.50, step=0.05,
+                               help="Slot dinilai 'terisi' bila skor kontras/tekstur "
+                                    ">= ambang ini (metode tanpa latar).")
+        else:
+            ambang = st.slider("Ambang rasio kendaraan", min_value=0.05,
+                               max_value=0.90, value=0.30, step=0.05,
+                               help="Slot dinilai 'terisi' bila rasio piksel kendaraan "
+                                    ">= ambang ini (background subtraction).")
         clip = st.slider("CLAHE clipLimit", min_value=0.0, max_value=6.0,
                          value=2.0, step=0.5)
         st.markdown("---")
@@ -98,7 +107,10 @@ def main():
             "diminta menambah foto latar baru."
         )
 
-    params = replace(VERSIONS[versi], ratio_threshold=ambang, clahe_clip=clip)
+    if is_texture:
+        params = replace(VERSIONS[versi], texture_threshold=ambang, clahe_clip=clip)
+    else:
+        params = replace(VERSIONS[versi], ratio_threshold=ambang, clahe_clip=clip)
     db = load_database(db_root)
 
     if not db.scenes:
@@ -162,9 +174,14 @@ def main():
         c1, c2, c3 = st.columns(3)
         c1.image(cv2.cvtColor(img, cv2.COLOR_BGR2RGB), caption="Foto uji",
                  use_container_width=True)
+        if is_texture:
+            mask_caption = "Masker area slot terisi (metode tekstur)"
+            score_col = "Skor tekstur"
+        else:
+            mask_caption = f"Masker biner (ambang Otsu = {result['threshold']:.0f})"
+            score_col = "Rasio piksel"
         c2.image(cv2.cvtColor(result["mask"], cv2.COLOR_GRAY2RGB),
-                 caption=f"Masker biner (ambang Otsu = {result['threshold']:.0f})",
-                 use_container_width=True)
+                 caption=mask_caption, use_container_width=True)
         overlay = draw_overlay(img, result["states"])
         c3.image(cv2.cvtColor(overlay, cv2.COLOR_BGR2RGB),
                  caption="Overlay hasil (hijau=kosong, merah=terisi)",
@@ -172,7 +189,7 @@ def main():
 
         st.metric("Slot tersedia", f"{result['free']} / {result['total']}")
         st.dataframe(
-            [{"Slot": s["name"], "Rasio piksel": s["ratio"],
+            [{"Slot": s["name"], score_col: s["ratio"],
               "Status": s["status"]} for s in result["states"]],
             use_container_width=True, hide_index=True,
         )
