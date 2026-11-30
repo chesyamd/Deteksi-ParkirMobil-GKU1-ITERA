@@ -20,7 +20,7 @@ from src.classify import occupancy_ratio
 from src.config import Params, PROPOSED, VERSIONS
 from src.evaluate import (aggregate_scenes, discover_scenes, metrics,
                           metrics_from_counts, read_ground_truth, split_images)
-from src.pipeline import detect
+from src.pipeline import _run, detect
 from src.preprocess import preprocess, to_gray
 from src.roi import is_polygon, load_slots, slot_area, slot_bbox, slot_points, slot_rect
 from src.roi import save_slots as save_slots_fn
@@ -88,6 +88,23 @@ class TestPipeline(unittest.TestCase):
         result = detect(current, background, self.slots, params)
         status = {s["name"]: s["status"] for s in result["states"]}
         self.assertEqual(status["slot_terisi"], "terisi")
+
+    def test_jalur_tekstur_memakai_praproses(self):
+        """Blur/CLAHE harus benar-benar berpengaruh pada jalur tekstur."""
+        paving = np.full((SIZE[1], SIZE[0], 3), 80, np.uint8)
+        for y in range(0, SIZE[1], 6):
+            for x in range(0, SIZE[0], 6):
+                g = 60 + ((x + y) % 80)
+                cv2.rectangle(paving, (x, y), (x + 4, y + 4), (g, g, g), -1)
+        slot = {"name": "s", "points": [[20, 20], [300, 20], [300, 160], [20, 160]]}
+        dengan_pp = replace(VERSIONS["usulan"], resize=SIZE)
+        tanpa_pp = replace(VERSIONS["usulan"], resize=SIZE,
+                           use_blur=False, use_clahe=False)
+        r_pp = _run(paving, None, [slot], dengan_pp)
+        r_no = _run(paving, None, [slot], tanpa_pp)
+        # skor fitur intensitas berubah -> preprocessing tidak diabaikan
+        self.assertNotEqual(r_pp["states"][0]["features"]["val_std"],
+                            r_no["states"][0]["features"]["val_std"])
 
 
 class TestMetrics(unittest.TestCase):

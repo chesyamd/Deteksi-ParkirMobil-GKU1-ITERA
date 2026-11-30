@@ -67,3 +67,17 @@ def test_occupied_mask_hanya_slot_terisi():
     mask = occupied_mask((H, W, 3), states)
     assert mask.shape == (H, W)
     assert int(mask.max()) == 255
+
+
+def test_gray_full_dipakai_untuk_fitur_intensitas():
+    """``gray_full`` pra-proses harus mengubah fitur intensitas (val_std)."""
+    p = Params()
+    bgr = _car_on_paving()
+    gray_asli = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    gray_rata = np.full_like(gray_asli, 128)  # std = 0 -> val_std ~ 0
+    f_asli = slot_features(bgr, SLOT, p, gray_full=gray_asli)
+    f_rata = slot_features(bgr, SLOT, p, gray_full=gray_rata)
+    assert f_asli["val_std"] > 0.0
+    assert f_rata["val_std"] == 0.0
+    # fitur warna tetap dihitung dari BGR asli, tidak ikut jadi nol
+    assert f_rata["color_ratio"] == f_asli["color_ratio"]
