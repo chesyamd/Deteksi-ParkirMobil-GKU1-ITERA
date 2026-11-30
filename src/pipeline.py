@@ -12,7 +12,8 @@ import numpy as np
 
 from .classify import classify_slot
 from .config import Params
-from .registration import (match_homography, to_gray, transform_slots,
+from .preprocess import enhance, to_gray
+from .registration import (match_homography, transform_slots,
                            warp_image, warp_valid_mask)
 from .segment import binarize, clean_mask, difference
 from .snap import snap_slots
@@ -61,7 +62,11 @@ def _scaled_slots(slots, sx, sy):
 def _run(current_bgr, reference_bgr, slots, p: Params, valid_mask=None):
     """Jalankan klasifikasi sesuai ``p.classifier``."""
     if p.classifier == "texture":
-        states = [classify_texture_slot(current_bgr, s, p) for s in slots]
+        # Pra-pemrosesan (blur/CLAHE) diterapkan pada intensitas agar ablasi
+        # use_blur/use_clahe benar-benar berpengaruh; warna tetap dari BGR asli.
+        gray_pp = enhance(to_gray(current_bgr), p)
+        states = [classify_texture_slot(current_bgr, s, p, gray_full=gray_pp)
+                  for s in slots]
         mask = occupied_mask(current_bgr.shape, states)
         free = sum(1 for s in states if s["status"] == "kosong")
         return {

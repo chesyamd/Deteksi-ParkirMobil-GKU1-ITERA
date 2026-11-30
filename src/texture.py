@@ -22,6 +22,7 @@ import cv2
 import numpy as np
 
 from .config import Params
+from .preprocess import enhance
 from .roi import slot_bbox, slot_points
 
 EMPTY_FEATURES = {
@@ -46,19 +47,22 @@ def clip_slot(slot, shape):
 
 
 def _region(bgr, slot):
-    """Potong ROI slot + masker bentuknya (kotak/poligon)."""
+    """Potong ROI slot + masker bentuknya (kotak/poligon).
+
+    Mengembalikan ``(roi, mask, box)`` dengan ``box = (x0, y0, x1, y1)``.
+    """
     slot = clip_slot(slot, bgr.shape)
     x, y, w, h = slot_bbox(slot)
     H, W = bgr.shape[:2]
     x0, y0 = max(0, x), max(0, y)
     x1, y1 = min(W, x + w), min(H, y + h)
     if x1 <= x0 or y1 <= y0:
-        return None, None
+        return None, None, None
     roi = bgr[y0:y1, x0:x1]
     mask = np.zeros(roi.shape[:2], np.uint8)
     pts = slot_points(slot) - np.array([x0, y0], np.int32)
     cv2.fillPoly(mask, [pts.reshape(-1, 1, 2)], 255)
-    return roi, mask
+    return roi, mask, (x0, y0, x1, y1)
 
 
 def _block_std(gray, mask, block=16):
@@ -75,13 +79,24 @@ def _block_std(gray, mask, block=16):
     return float(np.median(stds)) if stds else 0.0
 
 
-def slot_features(bgr, slot, p: Params):
-    """Hitung fitur tekstur/warna di dalam ROI slot."""
-    roi, mask = _region(bgr, slot)
+def slot_features(bgr, slot, p: Params, gray_full=None):
+    """Hitung fitur tekstur/warna di dalam ROI slot.
+
+    ``gray_full`` opsional: grayscale yang SUDAH dipra-proses (blur/CLAHE)
+    seukuran ``bgr``. Bila diberikan, fitur intensitas (std, tepi, flatness)
+    dihitung dari citra yang dipra-proses itu, sedangkan fitur warna tetap
+    dari ``bgr`` asli. Ini membuat ``use_blur``/``use_clahe`` benar-benar
+    berpengaruh pada metode usulan (sebelumnya diabaikan).
+    """
+    roi, mask, box = _region(bgr, slot)
     if roi is None or mask is None:
         return dict(EMPTY_FEATURES)
 
-    gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
+    if gray_full is not None:
+        x0, y0, x1, y1 = box
+        gray = gray_full[y0:y1, x0:x1]
+    else:
+        gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
     hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
     inside = mask > 0
     area = int(np.count_nonzero(inside))
@@ -155,10 +170,13 @@ def occupied_score(feats, p: Params):
     return float(sum(w * v for w, v in parts) / total_w)
 
 
-def classify_texture_slot(bgr, slot, p: Params):
-    """Klasifikasikan satu slot dari fitur tekstur/warna (tanpa latar)."""
+def classify_texture_slot(bgr, slot, p: Params, gray_full=None):
+    """Klasifikasikan satu slot dari fitur tekstur/warna (tanpa latar).
+
+    ``gray_full`` opsional: grayscale pra-proses (blur/CLAHE) seukuran ``bgr``.
+    """
     slot = clip_slot(slot, bgr.shape)
-    feats = slot_features(bgr, slot, p)
+    feats = slot_features(bgr, slot, p, gray_full=gray_full)
     score = occupied_score(feats, p)
     x, y, w, h = slot_bbox(slot)
     state = {

@@ -81,8 +81,8 @@ class Params:
     dark_thresh: int = 55               # HSV V < ambang = gelap
     bright_thresh: int = 205            # HSV V > ambang = sangat terang
     texture_block: int = 16             # ukuran blok untuk std lokal
-    contrast_low: float = 0.13          # std intensitas -> skor 0 (khas kosong)
-    contrast_high: float = 0.25         # std intensitas -> skor 1 (khas terisi)
+    contrast_low: float = 0.20          # std intensitas -> skor 0 (khas kosong)
+    contrast_high: float = 0.26         # std intensitas -> skor 1 (khas terisi)
     contrast_weight: float = 1.6        # bobot fitur kontras (utama)
     use_flatness: bool = False          # fitur pendukung (default nonaktif)
     flat_weight: float = 0.3
@@ -98,7 +98,7 @@ class Params:
 PROPOSED = Params(classifier="texture")
 
 # Baseline klasik: background subtraction satu frame, tanpa registrasi,
-# tanpa pra-pemrosesan, tanpa morfologi.
+# tanpa pra-pemrosesan, tanpa morfologi, dan tanpa snap marka.
 BASELINE = Params(
     classifier="bgsub",
     use_registration=False,
@@ -106,6 +106,7 @@ BASELINE = Params(
     use_blur=False,
     use_clahe=False,
     use_morph=False,
+    use_snap=False,
 )
 
 # Pembanding: background subtraction penuh (registrasi + median + blur + CLAHE
