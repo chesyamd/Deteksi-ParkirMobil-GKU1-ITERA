@@ -5,7 +5,7 @@ dan akurasi deteksi**. Baca dulu bagian "Status jujur" sebelum mengubah apa pun.
 
 - Repo: `C:\Kuliah\Deteksi-ParkirMobil-GKU1-ITERA`
 - Branch aktif: `main`
-- Commit terakhir saat handover: `285bcf0`
+- Commit terakhir saat handover: `9188e77`
 - Python: 3.12 (diuji), OpenCV 5.1, numpy 2.5, pytest
 - Bahasa kode/dokumen: Python + komentar Bahasa Indonesia
 
@@ -15,9 +15,11 @@ dan akurasi deteksi**. Baca dulu bagian "Status jujur" sebelum mengubah apa pun.
 
 **Yang sudah bekerja:**
 - Pipeline end-to-end berjalan: pilih adegan -> registrasi -> snap ke garis
-  putih -> klasifikasi slot -> overlay.
-- 4 foto berlabel (20 slot) mencapai akurasi 100% pada konfigurasi usulan.
-- Tes otomatis: 45 passed.
+  putih -> pra-pemrosesan (blur+CLAHE) -> klasifikasi slot -> overlay.
+- 4 foto berlabel (19 slot) mencapai akurasi 100% pada konfigurasi usulan.
+- Baseline (bgsub tanpa registrasi/median/pra-proses/morfologi/snap) = 89.47%.
+- Ablasi kini bermakna: tanpa median = 73.68%, tanpa CLAHE = 100% (di data ini).
+- Tes otomatis: 51 passed.
 
 **Yang BELUM presisi (ini alasan handover):**
 1. **Registrasi SIFT pada paving berulang bisa salah skala** (~16% terlalu
@@ -103,7 +105,7 @@ dan akurasi deteksi**. Baca dulu bagian "Status jujur" sebelum mengubah apa pun.
 |---|---|---|---|
 | `gku1_gedung_a` | 5 | 2 | ref: IMG_3242, IMG_3246 |
 | `gku1_gedung_b` | 5 | 1 | ref: IMG_3104 |
-| `gku1_gedung_c` | 6 | 1 | ref: IMG_3124 |
+| `gku1_gedung_c` | 5 | 1 | ref: IMG_3124 (ROI 5 bay sesuai marka; slot hantu ke-6 dibuang) |
 | `gku1_pohon_a` | 4 | 1 | ref: IMG_3248 |
 | `gku1_pohon_b` | 5 | 1 | ref: IMG_3250 |
 | `gku1_pohon_c` | 4 | 1 | ref: IMG_3249 (ROI masih draf) |
@@ -113,7 +115,7 @@ dan akurasi deteksi**. Baca dulu bagian "Status jujur" sebelum mengubah apa pun.
 |---|---|---|---|
 | IMG_3050.jpg | gku1_gedung_a | ya | 3/5 kosong (benar) |
 | IMG_3062.jpg | gku1_gedung_b | ya | 3/5 kosong (benar) |
-| IMG_3247.jpg | gku1_gedung_c | ya | 3/6 kosong (benar) |
+| IMG_3247.jpg | gku1_gedung_c | ya | 3/5 kosong (benar) |
 | IMG_3004.jpg | gku1_pohon_a | ya | 0/4 kosong (benar) |
 | IMG_3007.jpg | gku1_pohon_b | **belum** | 2/5 kosong (tampak benar) |
 | IMG_3043.jpg | (ditolak) | belum | perlu adegan/foto baru |
@@ -124,7 +126,7 @@ dan akurasi deteksi**. Baca dulu bagian "Status jujur" sebelum mengubah apa pun.
 image,scene,slot_1,slot_2,slot_3,slot_4,slot_5,slot_6
 IMG_3050.jpg,gku1_gedung_a,terisi,terisi,kosong,kosong,kosong,
 IMG_3062.jpg,gku1_gedung_b,kosong,kosong,terisi,kosong,terisi,
-IMG_3247.jpg,gku1_gedung_c,kosong,kosong,kosong,terisi,terisi,terisi
+IMG_3247.jpg,gku1_gedung_c,kosong,kosong,kosong,terisi,terisi
 IMG_3004.jpg,gku1_pohon_a,terisi,terisi,terisi,terisi,,
 ```
 
@@ -173,17 +175,22 @@ python -m src.database build --database data/database
    satu bidang datar.
 5. **Snap** (`src/snap.py`): tepi kiri/kanan tiap slot digeser ke garis putih
    terdekat (HSV putih + regresi `x=a*y+b`, pencarian lokal 45 px).
-6. **Klasifikasi** (`src/texture.py`): hitung `val_std` (std intensitas dalam
+6. **Pra-pemrosesan** (`src/preprocess.py`): Gaussian blur + CLAHE diterapkan
+   pada intensitas. Pada metode usulan, grayscale hasil pra-proses inilah yang
+   dipakai untuk fitur intensitas/tepi; warna tetap dari citra BGR asli.
+7. **Klasifikasi** (`src/texture.py`): hitung `val_std` (std intensitas dalam
    slot) + fitur pendukung. Skor kontras dinormalisasi:
-   `score = clip((val_std - 0.13) / (0.25 - 0.13), 0, 1)`.
+   `score = clip((val_std - 0.20) / (0.26 - 0.20), 0, 1)`.
    `score >= texture_threshold (0.50)` -> terisi.
-7. **Overlay**: hijau = kosong, merah = terisi.
+8. **Overlay**: hijau = kosong, merah = terisi.
 
 ### Parameter kunci (`src/config.py`)
 - `ground_feature_frac = 0.45` (registrasi area tanah)
 - `use_snap = True`, `snap_search = 45`, `snap_v_thresh = 195`
-- `contrast_low = 0.13`, `contrast_high = 0.25`, `contrast_weight = 1.6`
+- `contrast_low = 0.20`, `contrast_high = 0.26`, `contrast_weight = 1.6`
 - `texture_threshold = 0.50`
+- Baseline (`BASELINE`) mematikan registrasi, median, blur, CLAHE, morfologi,
+  **dan snap** agar benar-benar paling sederhana.
 
 ---
 
@@ -229,22 +236,30 @@ python -m src.database build --database data/database
    `tools/preview_roi.py` pada `canonical.jpg`.
 4. **Ambang tekstur terlalu tinggi/rendah** -> semua kosong atau semua terisi.
    Lihat `sensitivity.csv`.
-5. **Jangan meng-commit foto mentah/HEIC** (sudah di-.gitignore).
+5. **ROI dibagi grid rata tanpa ikut marka** -> muncul "slot hantu" di celah
+   antar mobil (kasus `gku1_gedung_c` yang dulu 6 slot padahal 5 bay). Selalu
+   cocokkan jumlah & tepi slot dengan marka asli di `canonical.jpg`.
+6. **Jangan meng-commit foto mentah/HEIC** (sudah di-.gitignore).
 
 ---
 
-## 8. Hasil evaluasi terakhir (data asli, 4 foto / 20 slot)
+## 8. Hasil evaluasi terakhir (data asli, 4 foto / 19 slot)
 
 | Versi | Akurasi | F1 makro | TP | FP | FN | TN |
 |---|---|---|---|---|---|---|
-| baseline | 80.00% | 79.17% | 10 | 3 | 1 | 6 |
-| usulan | 100.00% | 100.00% | 11 | 0 | 0 | 9 |
-| pembanding_bgsub | 65.00% | 64.19% | 5 | 1 | 6 | 8 |
-| ablasi_tanpa_registrasi | 90.00% | 89.58% | 11 | 2 | 0 | 7 |
-| ablasi_tanpa_median | 70.00% | 69.70% | 6 | 1 | 5 | 8 |
+| baseline | 89.47% | 89.20% | 10 | 2 | 0 | 7 |
+| usulan | 100.00% | 100.00% | 10 | 0 | 0 | 9 |
+| pembanding_bgsub | 68.42% | 66.07% | 4 | 0 | 6 | 9 |
+| ablasi_tanpa_registrasi | 100.00% | 100.00% | 10 | 0 | 0 | 9 |
+| ablasi_tanpa_median | 73.68% | 72.46% | 5 | 0 | 5 | 9 |
+| ablasi_tanpa_clahe | 100.00% | 100.00% | 10 | 0 | 0 | 9 |
+| ablasi_tanpa_blur | 100.00% | 100.00% | 10 | 0 | 0 | 9 |
 
-Catatan: angka 100% ini pada sampel kecil dan **belum** mencerminkan presisi
-ROI yang kamu keluhkan. Overlay tetap perlu diaudit visual per foto.
+Catatan: jumlah slot turun 20 -> 19 karena ROI `gku1_gedung_c` dikoreksi dari
+6 slot (grid) menjadi 5 bay sesuai marka asli. Angka 100% ini pada sampel
+kecil dan **belum** mencerminkan generalisasi. Overlay tetap perlu diaudit
+visual per foto. Baseline mematikan snap; ablasi CLAHE/blur kini benar-benar
+menjalankan/mematikan pra-pemrosesan.
 
 ---
 
