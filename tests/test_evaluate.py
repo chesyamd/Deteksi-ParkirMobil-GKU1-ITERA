@@ -100,8 +100,9 @@ def test_run_evaluate_menghasilkan_semua_keluaran(eval_setup):
         rows = list(csv.DictReader(f))
     versions = {r["version"] for r in rows}
     assert {"baseline", "usulan", "pembanding_bgsub",
+            "pembanding_bgsub_tanpa_median",
             "ablasi_tanpa_registrasi", "ablasi_tanpa_tepi",
-            "ablasi_tanpa_warna", "ablasi_tanpa_median",
+            "ablasi_tanpa_warna",
             "ablasi_tanpa_clahe", "ablasi_tanpa_blur"} <= versions
     assert all("n_rejected" in r for r in rows)
 

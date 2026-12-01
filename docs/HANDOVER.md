@@ -18,7 +18,7 @@ dan akurasi deteksi**. Baca dulu bagian "Status jujur" sebelum mengubah apa pun.
   putih -> pra-pemrosesan (blur+CLAHE) -> klasifikasi slot -> overlay.
 - 4 foto berlabel (19 slot) mencapai akurasi 100% pada konfigurasi usulan.
 - Baseline (bgsub tanpa registrasi/median/pra-proses/morfologi/snap) = 89.47%.
-- Ablasi kini bermakna: tanpa median = 73.68%, tanpa CLAHE = 100% (di data ini).
+- Ablasi kini bermakna: bgsub tanpa median = 73.68%, tanpa CLAHE = 100% (di data ini).
 - Tes otomatis: 51 passed.
 
 **Yang BELUM presisi (ini alasan handover):**
@@ -250,8 +250,8 @@ python -m src.database build --database data/database
 | baseline | 89.47% | 89.20% | 10 | 2 | 0 | 7 |
 | usulan | 100.00% | 100.00% | 10 | 0 | 0 | 9 |
 | pembanding_bgsub | 68.42% | 66.07% | 4 | 0 | 6 | 9 |
+| pembanding_bgsub_tanpa_median | 73.68% | 72.46% | 5 | 0 | 5 | 9 |
 | ablasi_tanpa_registrasi | 100.00% | 100.00% | 10 | 0 | 0 | 9 |
-| ablasi_tanpa_median | 73.68% | 72.46% | 5 | 0 | 5 | 9 |
 | ablasi_tanpa_clahe | 100.00% | 100.00% | 10 | 0 | 0 | 9 |
 | ablasi_tanpa_blur | 100.00% | 100.00% | 10 | 0 | 0 | 9 |
 
@@ -259,7 +259,9 @@ Catatan: jumlah slot turun 20 -> 19 karena ROI `gku1_gedung_c` dikoreksi dari
 6 slot (grid) menjadi 5 bay sesuai marka asli. Angka 100% ini pada sampel
 kecil dan **belum** mencerminkan generalisasi. Overlay tetap perlu diaudit
 visual per foto. Baseline mematikan snap; ablasi CLAHE/blur kini benar-benar
-menjalankan/mematikan pra-pemrosesan.
+menjalankan/mematikan pra-pemrosesan. Baris `pembanding_bgsub_tanpa_median`
+adalah **pembanding** (bgsub tanpa median), bukan ablasi metode usulan --
+metode tekstur tidak memakai median.
 
 ---
 

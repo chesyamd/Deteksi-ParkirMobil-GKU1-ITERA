@@ -119,16 +119,21 @@ ABL_NO_EDGE = Params(classifier="texture", use_edge=False)
 ABL_NO_COLOR = Params(classifier="texture", use_color=False)
 ABL_NO_CLAHE = Params(classifier="texture", use_clahe=False)
 ABL_NO_BLUR = Params(classifier="texture", use_blur=False)
-ABL_NO_MEDIAN = Params(classifier="bgsub", use_median=False)
+
+# Pembanding tambahan (BUKAN ablasi metode usulan): background subtraction
+# penuh TANPA median latar. Metode usulan (tekstur) tidak memakai median sama
+# sekali, sehingga "ablasi median" pada metode usulan tidak bermakna; versi ini
+# dipakai untuk menunjukkan kontribusi median pada pembanding bgsub.
+BGSUB_NO_MEDIAN = Params(classifier="bgsub", use_median=False)
 
 VERSIONS = {
     "baseline": BASELINE,
     "usulan": PROPOSED,
     "pembanding_bgsub": BGSUB,
+    "pembanding_bgsub_tanpa_median": BGSUB_NO_MEDIAN,
     "ablasi_tanpa_registrasi": ABL_NO_REGISTRATION,
     "ablasi_tanpa_tepi": ABL_NO_EDGE,
     "ablasi_tanpa_warna": ABL_NO_COLOR,
-    "ablasi_tanpa_median": ABL_NO_MEDIAN,
     "ablasi_tanpa_clahe": ABL_NO_CLAHE,
     "ablasi_tanpa_blur": ABL_NO_BLUR,
 }
