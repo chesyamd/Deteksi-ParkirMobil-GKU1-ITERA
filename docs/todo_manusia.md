@@ -10,19 +10,20 @@ Daftar ini sengaja dipisahkan dari kode. Kerjakan setelah foto tersedia.
 - [ ] Isi `scene.json` tiap adegan (waktu, cuaca, kamera, catatan).
 - [ ] Build database (`python -m src.database build`).
 - [ ] Kalibrasi ROI manual per adegan (`tools/roi_editor.py`).
-      ROI draf `gku1_gedung_a` hanya tebakan; perbaiki sebelum evaluasi resmi.
+      ROI `gedung_a/b/c` & `pohon_a` sudah terukur dan dicek cocok marka;
+      `gku1_pohon_c` masih draf (belum ada foto uji ber-GT).
 - [ ] Tentukan ambang `texture_threshold` final dari data asli
       (lihat `sensitivity.csv`; sementara 0.50, contrast_low=0.20, high=0.26).
-- [ ] Cek ROI (`tools/preview_roi.py`).
+- [x] Cek ROI (`tools/preview_roi.py`).
 - [ ] Labeli `data/ground_truth/ground_truth.csv` (minimal 2 pelabel).
 - [ ] Catat kondisi pengambilan (protokol di `docs/protokol_pengambilan_foto.md`).
 
 ## Eksperimen
 
-- [ ] Jalankan evaluasi pada data asli (`src.evaluate`).
-- [ ] Periksa `results.md`, `sensitivity.csv`, `failures.csv`.
-- [ ] Tuning parameter di `src/config.py` (jika perlu), catat alasannya.
-- [ ] Pastikan angka laporan berasal dari data asli, bukan `sandbox/`.
+- [x] Jalankan evaluasi pada data asli (`src.evaluate`).
+- [x] Periksa `results.md`, `sensitivity.csv`, `failures.csv`.
+- [x] Tuning parameter di `src/config.py` (jika perlu), catat alasannya.
+- [x] Pastikan angka laporan berasal dari data asli, bukan `sandbox/`.
 
 ## Dokumen & luaran
 
@@ -37,8 +38,8 @@ Daftar ini sengaja dipisahkan dari kode. Kerjakan setelah foto tersedia.
 
 ## Verifikasi akhir
 
-- [ ] `python -m pytest -q` lulus.
+- [x] `python -m pytest -q` lulus.
 - [ ] `python -m src.database build` berhasil untuk semua adegan.
-- [ ] `python -m src.evaluate ...` menghasilkan semua berkas.
-- [ ] Tidak ada foto mentah besar yang ter-commit.
+- [x] `python -m src.evaluate ...` menghasilkan semua berkas.
+- [x] Tidak ada foto mentah besar yang ter-commit.
 - [ ] README dan perintah reproduksi sudah dicoba dari awal.
