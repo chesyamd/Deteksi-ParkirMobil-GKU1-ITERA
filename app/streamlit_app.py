@@ -68,11 +68,19 @@ st.markdown(
       color: var(--ink);
     }
     .stApp { background: var(--page); }
-    [data-testid="stHeader"] { background: rgba(244,247,251,.94); }
-    .block-container {
-      max-width: 1440px;
-      padding-top: 1.1rem;
-      padding-bottom: 3rem;
+    header[data-testid="stHeader"],
+    [data-testid="stHeader"],
+    [data-testid="stDecoration"] {
+      display: none !important;
+      height: 0 !important;
+      visibility: hidden !important;
+    }
+    .stMainBlockContainer,
+    .block-container,
+    [data-testid="stAppViewBlockContainer"] {
+      max-width: 1020px !important;
+      padding-top: 1.5rem !important;
+      padding-bottom: 3rem !important;
     }
 
     /* Brand bar */
@@ -119,38 +127,38 @@ st.markdown(
       display:none;
     }
 
-    .top-rule { border-bottom:1px solid var(--line); margin:0 0 28px 0; }
+    .top-rule { border-bottom:1px solid var(--line); margin:0 0 24px 0; }
     .eyebrow {
       color:var(--blue); font-size:11px; font-weight:800;
-      letter-spacing:1.5px; text-transform:uppercase; margin-bottom:7px;
+      letter-spacing:1.5px; text-transform:uppercase; margin-bottom:6px;
     }
     .page-title {
       color:var(--navy); font-family:Manrope,sans-serif;
-      font-size:30px; line-height:1.2; font-weight:800;
-      letter-spacing:-.8px; margin:0 0 7px 0;
+      font-size:27px; line-height:1.2; font-weight:800;
+      letter-spacing:-.8px; margin:0 0 6px 0;
     }
-    .page-desc { color:var(--muted); font-size:14px; margin-bottom:22px; }
+    .page-desc { color:var(--muted); font-size:13.5px; margin-bottom:20px; }
 
     .metric-card {
-      background:#fff; border:1px solid var(--line); border-radius:15px;
-      padding:18px 19px; min-height:118px;
+      background:#fff; border:1px solid var(--line); border-radius:14px;
+      padding:16px 18px; min-height:108px;
       box-shadow:0 3px 12px rgba(21,43,69,.035);
     }
-    .metric-label { color:#667991; font-size:12px; font-weight:700; }
+    .metric-label { color:#667991; font-size:11.5px; font-weight:700; }
     .metric-value {
       color:var(--navy); font-family:Manrope,sans-serif;
-      font-size:30px; line-height:1.2; font-weight:800; margin-top:8px;
+      font-size:26px; line-height:1.2; font-weight:800; margin-top:6px;
     }
-    .metric-note { color:#8493A6; font-size:11px; margin-top:5px; }
+    .metric-note { color:#8493A6; font-size:11px; margin-top:4px; }
 
     .surface {
       background:#fff; border:1px solid var(--line);
-      border-radius:15px; padding:20px 21px;
+      border-radius:14px; padding:18px 20px;
       box-shadow:0 3px 12px rgba(21,43,69,.025);
     }
     .surface-title {
       color:var(--navy); font-family:Manrope,sans-serif;
-      font-weight:800; font-size:17px; margin-bottom:5px;
+      font-weight:800; font-size:16px; margin-bottom:4px;
     }
     .surface-desc { color:var(--muted); font-size:13px; }
     .tag {
@@ -163,7 +171,7 @@ st.markdown(
     .tag-red { color:#A52E2E; background:var(--red-soft); }
 
     div.stButton > button, div.stDownloadButton > button {
-      border-radius:9px; font-weight:700; min-height:42px;
+      border-radius:9px; font-weight:700; min-height:40px;
       border:1px solid #D5DFEA;
     }
     div.stButton > button[kind="primary"] {
@@ -174,7 +182,7 @@ st.markdown(
     }
     [data-testid="stFileUploader"] {
       background:#fff; border:1.5px dashed #AFC0D4;
-      border-radius:13px; padding:13px;
+      border-radius:13px; padding:12px;
     }
     [data-testid="stFileUploader"] section {
       background:#F8FAFD; border-radius:9px;
@@ -310,9 +318,15 @@ def render_home(db, db_path: str) -> None:
             unsafe_allow_html=True,
         )
         st.write("")
-        if st.button("Buka halaman deteksi", type="primary", use_container_width=True):
+        def _go_to_detection():
             st.session_state.active_page = "Deteksi Parkir"
-            st.rerun()
+
+        st.button(
+            "Buka halaman deteksi",
+            type="primary",
+            use_container_width=True,
+            on_click=_go_to_detection,
+        )
         st.caption("Hasil hanya ditampilkan setelah foto berhasil diproses oleh pipeline.")
         st.markdown("</div>", unsafe_allow_html=True)
 
@@ -369,9 +383,11 @@ def render_detection(db, db_path: str) -> None:
 
     if uploads:
         st.markdown("#### Foto yang dipilih")
-        preview_cols = st.columns(min(3, len(uploads)))
+        # Selalu gunakan minimal 3 kolom agar preview 1 foto tidak memenuhi lebar layar
+        num_cols = max(3, min(4, len(uploads)))
+        preview_cols = st.columns(num_cols)
         for index, uploaded in enumerate(uploads):
-            with preview_cols[index % len(preview_cols)]:
+            with preview_cols[index % num_cols]:
                 try:
                     preview = decode_uploaded(uploaded)
                     st.image(
@@ -430,7 +446,9 @@ def render_detection(db, db_path: str) -> None:
             if not result.get("recognized"):
                 st.error("Adegan tidak dikenali oleh database.")
                 st.caption(result.get("reason", "Tambahkan foto referensi untuk sudut parkir ini."))
-                st.image(bgr_to_rgb(image), caption="Foto yang diunggah", use_container_width=True)
+                col_unrec, _ = st.columns([1, 1.5])
+                with col_unrec:
+                    st.image(bgr_to_rgb(image), caption="Foto yang diunggah", use_container_width=True)
                 continue
 
             states = result.get("states", [])
@@ -457,16 +475,16 @@ def render_detection(db, db_path: str) -> None:
                 st.image(
                     bgr_to_rgb(overlay),
                     caption="Overlay hasil: hijau menunjukkan slot kosong, merah menunjukkan slot terisi.",
-                    use_container_width=True,
+                    width=620,
                 )
             with tab2:
                 mask = result.get("mask")
                 if mask is not None:
-                    st.image(mask, caption="Masker biner hasil segmentasi", use_container_width=True, clamp=True)
+                    st.image(mask, caption="Masker biner hasil segmentasi", width=620, clamp=True)
                 else:
                     st.info("Masker tidak tersedia untuk hasil ini.")
             with tab3:
-                st.image(bgr_to_rgb(image), caption="Foto yang diunggah", use_container_width=True)
+                st.image(bgr_to_rgb(image), caption="Foto yang diunggah", width=620)
 
             registration = result.get("registration") or {}
             if registration:
@@ -520,7 +538,7 @@ def render_database(db, db_path: str) -> None:
 
     for scene in db.scenes:
         with st.container(border=True):
-            left, right = st.columns([1, 1.5], gap="large")
+            left, right = st.columns([1, 1.3], gap="large")
             with left:
                 st.markdown(f"### {scene.meta.get('name', scene.id)}")
                 st.caption(f"ID adegan: {scene.id}")
@@ -532,7 +550,7 @@ def render_database(db, db_path: str) -> None:
                 st.image(
                     bgr_to_rgb(scene.canonical_bgr),
                     caption="Gambar referensi kanonik",
-                    use_container_width=True,
+                    width=460,
                 )
                 with st.expander("Lihat daftar area slot"):
                     st.dataframe(
