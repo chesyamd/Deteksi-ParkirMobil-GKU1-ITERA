@@ -88,7 +88,10 @@ class Params:
     flat_weight: float = 0.3
     edge_weight: float = 0.3            # bobot "sedikit tepi"
     color_weight: float = 0.3
-    texture_threshold: float = 0.50     # skor >= ambang -> "terisi"
+    texture_threshold: float = 0.35     # skor >= ambang -> "terisi". Sensitivitas
+                                        # 0.25-0.70 sama-sama 100% di data berlabel;
+                                        # 0.35 dipilih sisi recall agar mobil terang
+                                        # (kontras rendah, mis. silver) tetap terdeteksi.
 
 
 # --------------------------------------------------------------------------- #

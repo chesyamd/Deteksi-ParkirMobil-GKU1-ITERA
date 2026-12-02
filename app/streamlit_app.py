@@ -87,12 +87,16 @@ def main():
         is_texture = VERSIONS[versi].classifier == "texture"
         if is_texture:
             ambang = st.slider("Ambang skor tekstur", min_value=0.10,
-                               max_value=0.90, value=0.50, step=0.05,
+                               max_value=0.90,
+                               value=float(VERSIONS[versi].texture_threshold),
+                               step=0.05,
                                help="Slot dinilai 'terisi' bila skor kontras/tekstur "
                                     ">= ambang ini (metode tanpa latar).")
         else:
             ambang = st.slider("Ambang rasio kendaraan", min_value=0.05,
-                               max_value=0.90, value=0.30, step=0.05,
+                               max_value=0.90,
+                               value=float(VERSIONS[versi].ratio_threshold),
+                               step=0.05,
                                help="Slot dinilai 'terisi' bila rasio piksel kendaraan "
                                     ">= ambang ini (background subtraction).")
         clip = st.slider("CLAHE clipLimit", min_value=0.0, max_value=6.0,
