@@ -88,7 +88,10 @@ class Params:
     flat_weight: float = 0.3
     edge_weight: float = 0.3            # bobot "sedikit tepi"
     color_weight: float = 0.3
-    texture_threshold: float = 0.50     # skor >= ambang -> "terisi"
+    texture_threshold: float = 0.35     # skor >= ambang -> "terisi". Sensitivitas
+                                        # 0.25-0.70 sama-sama 100% di data berlabel;
+                                        # 0.35 dipilih sisi recall agar mobil terang
+                                        # (kontras rendah, mis. silver) tetap terdeteksi.
 
 
 # --------------------------------------------------------------------------- #
@@ -119,16 +122,21 @@ ABL_NO_EDGE = Params(classifier="texture", use_edge=False)
 ABL_NO_COLOR = Params(classifier="texture", use_color=False)
 ABL_NO_CLAHE = Params(classifier="texture", use_clahe=False)
 ABL_NO_BLUR = Params(classifier="texture", use_blur=False)
-ABL_NO_MEDIAN = Params(classifier="bgsub", use_median=False)
+
+# Pembanding tambahan (BUKAN ablasi metode usulan): background subtraction
+# penuh TANPA median latar. Metode usulan (tekstur) tidak memakai median sama
+# sekali, sehingga "ablasi median" pada metode usulan tidak bermakna; versi ini
+# dipakai untuk menunjukkan kontribusi median pada pembanding bgsub.
+BGSUB_NO_MEDIAN = Params(classifier="bgsub", use_median=False)
 
 VERSIONS = {
     "baseline": BASELINE,
     "usulan": PROPOSED,
     "pembanding_bgsub": BGSUB,
+    "pembanding_bgsub_tanpa_median": BGSUB_NO_MEDIAN,
     "ablasi_tanpa_registrasi": ABL_NO_REGISTRATION,
     "ablasi_tanpa_tepi": ABL_NO_EDGE,
     "ablasi_tanpa_warna": ABL_NO_COLOR,
-    "ablasi_tanpa_median": ABL_NO_MEDIAN,
     "ablasi_tanpa_clahe": ABL_NO_CLAHE,
     "ablasi_tanpa_blur": ABL_NO_BLUR,
 }

@@ -21,11 +21,13 @@
 |---|---|---|---|---|---|---|---|---|---|
 | baseline | TODO | TODO | TODO | TODO | | | | | |
 | usulan | TODO | TODO | TODO | TODO | | | | | |
+| pembanding_bgsub | TODO | TODO | TODO | TODO | | | | | |
+| pembanding_bgsub_tanpa_median | TODO | TODO | TODO | TODO | | | | | |
 | ablasi_tanpa_registrasi | TODO | TODO | TODO | TODO | | | | | |
-| ablasi_tanpa_median | TODO | TODO | TODO | TODO | | | | | |
+| ablasi_tanpa_tepi | TODO | TODO | TODO | TODO | | | | | |
+| ablasi_tanpa_warna | TODO | TODO | TODO | TODO | | | | | |
 | ablasi_tanpa_clahe | TODO | TODO | TODO | TODO | | | | | |
 | ablasi_tanpa_blur | TODO | TODO | TODO | TODO | | | | | |
-| ablasi_tanpa_morfologi | TODO | TODO | TODO | TODO | | | | | |
 
 ## Tabel 3 - Confusion matrix (positif = terisi)
 

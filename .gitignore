@@ -27,6 +27,9 @@ data/outputs/*
 !data/background/.gitkeep
 !data/source/.gitkeep
 !data/outputs/.gitkeep
+# Hasil evaluasi resmi ikut di-commit agar terlihat saat repo di-clone.
+!data/outputs/evaluasi_resmi/
+!data/outputs/evaluasi_resmi/**
 
 # Folder ramah-pengguna untuk menaruh foto: isi foto tidak di-commit.
 data/MULAI_DI_SINI/*/*
