@@ -133,8 +133,7 @@ python -m src.evaluate --database sandbox/database --images sandbox/raw \
     --gt sandbox/ground_truth.csv --out sandbox/outputs --save-overlays
 ```
 
-> Angka dari `sandbox/` hanya untuk memastikan kode berjalan. **Jangan
-> dimasukkan ke laporan sebagai hasil penelitian.**
+> Angka dari `sandbox/` hanya untuk memastikan kode berjalan.
 
 ### 2) Data asli (setelah foto tersedia)
 
@@ -323,16 +322,6 @@ Hasil evaluasi resmi terbaru pada data asli tersimpan di
   cocok di database sehingga ditolak oleh sistem.
 - Registrasi SIFT pada tekstur paving berulang masih dapat meleset skalanya dan
   saat ini dimitigasi oleh `src/snap.py` (penyelarasan tepi kiri/kanan slot).
-
-## Data & privasi
-
-- Foto mentah besar (`data/source/`, HEIC/4032x3024) dan foto kerja `1280x960`
-  (`data/raw/`, `data/database/*/refs/`, `data/MULAI_DI_SINI/*/*`) **tidak
-  di-commit** (lihat `.gitignore`); bagikan melalui Google Drive tim.
-- Yang di-commit: `scene.json`, `roi.json`, `ground_truth.csv`, hasil evaluasi
-  resmi di `data/outputs/evaluasi_resmi/`, aset demo web statis di `web/`,
-  templat, kode, tes, dan dokumen.
-- Data sintetis ada di `sandbox/` dan tidak di-commit.
 
 ## Tim
 
