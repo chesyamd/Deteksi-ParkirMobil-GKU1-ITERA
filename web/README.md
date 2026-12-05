@@ -90,10 +90,11 @@ pencocokan tetap jalan lewat nama file.
    <https://app.netlify.com/drop>, seret folder `web/` ke halaman itu, dapat URL
    publik.
 2. **Vercel**: import repo, set Output Directory = `web`.
-3. **GitHub Pages** (sudah disiapkan via Actions): buka
-   `Settings > Pages > Build and deployment > Source`, pilih **GitHub Actions**.
-   Setelah itu tiap push ke `web/` otomatis ter-deploy ke
-   <https://chesyamd.github.io/Deteksi-ParkirMobil-GKU1-ITERA/>.
+3. **GitHub Pages** (sudah disiapkan): di
+   `Settings > Pages > Build and deployment > Source`, pilih
+   **Deploy from a branch**, Branch **gh-pages**, folder **/ (root)**, lalu
+   **Save**. Tiap push ke `web/` otomatis disalin ke branch `gh-pages`.
+   URL: <https://chesyamd.github.io/Deteksi-ParkirMobil-GKU1-ITERA/>.
 
 ## Kalau overlay diperbarui
 
