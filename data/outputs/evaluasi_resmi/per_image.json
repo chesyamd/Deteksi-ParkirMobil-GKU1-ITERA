@@ -264,142 +264,115 @@
       "states": [
         {
           "name": "slot_1",
-          "x": 95,
-          "y": 490,
-          "w": 255,
-          "h": 140,
-          "ratio": 0.5956,
+          "x": 87,
+          "y": 487,
+          "w": 452,
+          "h": 144,
+          "ratio": 0.5354,
           "status": "terisi",
           "points": [
             [
-              118,
-              492
+              87,
+              489
             ],
             [
-              330,
-              490
+              497,
+              487
             ],
             [
-              350,
-              625
+              539,
+              626
             ],
             [
-              95,
-              630
+              139,
+              631
             ]
           ]
         },
         {
           "name": "slot_2",
-          "x": 338,
-          "y": 488,
-          "w": 237,
-          "h": 140,
-          "ratio": 0.3901,
-          "status": "terisi",
+          "x": 507,
+          "y": 484,
+          "w": 262,
+          "h": 144,
+          "ratio": 0.2048,
+          "status": "kosong",
           "points": [
             [
-              338,
-              490
+              507,
+              487
             ],
             [
-              545,
-              488
+              747,
+              484
             ],
             [
-              575,
+              769,
               625
             ],
             [
-              358,
+              549,
               628
             ]
           ]
         },
         {
           "name": "slot_3",
-          "x": 553,
-          "y": 486,
-          "w": 242,
-          "h": 142,
-          "ratio": 0.2117,
+          "x": 756,
+          "y": 483,
+          "w": 243,
+          "h": 143,
+          "ratio": 0.1818,
           "status": "kosong",
           "points": [
             [
-              553,
-              488
+              756,
+              484
             ],
             [
-              760,
-              486
+              991,
+              483
             ],
             [
-              795,
+              999,
               625
             ],
             [
-              583,
-              628
+              778,
+              626
             ]
           ]
         },
         {
           "name": "slot_4",
-          "x": 768,
-          "y": 484,
-          "w": 244,
-          "h": 144,
-          "ratio": 0.1707,
+          "x": 1000,
+          "y": 481,
+          "w": 212,
+          "h": 145,
+          "ratio": 0.2516,
           "status": "kosong",
           "points": [
             [
-              768,
-              486
-            ],
-            [
-              975,
-              484
-            ],
-            [
-              1012,
-              625
-            ],
-            [
-              803,
-              628
-            ]
-          ]
-        },
-        {
-          "name": "slot_5",
-          "x": 983,
-          "y": 482,
-          "w": 245,
-          "h": 146,
-          "ratio": 0.2544,
-          "status": "kosong",
-          "points": [
-            [
-              983,
-              484
-            ],
-            [
-              1190,
+              1000,
               482
             ],
             [
-              1228,
-              625
+              1211,
+              481
             ],
             [
-              1020,
-              628
+              1212,
+              626
+            ],
+            [
+              1011,
+              626
             ]
           ]
         }
       ],
       "free": 3,
-      "total": 5,
+      "total": 4,
       "threshold": 67.0
     },
     "IMG_3062.jpg": {
@@ -1062,202 +1035,163 @@
       "states": [
         {
           "name": "slot_1",
-          "x": 42,
-          "y": 521,
-          "w": 275,
-          "h": 161,
-          "ratio": 0.8092,
-          "score": 0.8092,
+          "x": 47,
+          "y": 519,
+          "w": 455,
+          "h": 164,
+          "ratio": 0.7988,
+          "score": 0.7988,
           "status": "terisi",
           "features": {
-            "area": 41877,
-            "flatness": 0.3906,
-            "block_std": 24.37,
-            "edge_density": 0.1557,
-            "sat_mean": 0.106,
-            "color_ratio": 0.0459,
-            "dark_ratio": 0.2947,
-            "bright_ratio": 0.0439,
-            "val_std": 0.27
+            "area": 72607,
+            "flatness": 0.3778,
+            "block_std": 24.89,
+            "edge_density": 0.1783,
+            "sat_mean": 0.1036,
+            "color_ratio": 0.0342,
+            "dark_ratio": 0.2785,
+            "bright_ratio": 0.0706,
+            "val_std": 0.2696
           },
           "points": [
             [
-              42,
-              522
+              47,
+              519
             ],
             [
-              317,
-              521
+              502,
+              519
             ],
             [
-              294,
-              678
+              480,
+              681
             ],
             [
-              45,
-              682
+              50,
+              683
             ]
           ]
         },
         {
           "name": "slot_2",
-          "x": 307,
-          "y": 521,
-          "w": 230,
-          "h": 161,
-          "ratio": 0.7564,
-          "score": 0.7564,
-          "status": "terisi",
+          "x": 495,
+          "y": 518,
+          "w": 255,
+          "h": 165,
+          "ratio": 0.029,
+          "score": 0.029,
+          "status": "kosong",
           "features": {
-            "area": 34707,
-            "flatness": 0.3025,
-            "block_std": 27.9,
-            "edge_density": 0.2245,
-            "sat_mean": 0.1018,
-            "color_ratio": 0.015,
-            "dark_ratio": 0.2141,
-            "bright_ratio": 0.1267,
-            "val_std": 0.2582
+            "area": 41452,
+            "flatness": 0.2213,
+            "block_std": 31.15,
+            "edge_density": 0.2757,
+            "sat_mean": 0.0978,
+            "color_ratio": 0.0001,
+            "dark_ratio": 0.0105,
+            "bright_ratio": 0.222,
+            "val_std": 0.1878
           },
           "points": [
             [
-              321,
-              521
+              501,
+              519
             ],
             [
-              521,
-              521
+              750,
+              518
             ],
             [
-              537,
-              680
-            ],
-            [
-              307,
+              749,
               682
+            ],
+            [
+              495,
+              683
             ]
           ]
         },
         {
           "name": "slot_3",
-          "x": 533,
-          "y": 520,
-          "w": 237,
-          "h": 164,
-          "ratio": 0.0278,
-          "score": 0.0278,
+          "x": 758,
+          "y": 518,
+          "w": 252,
+          "h": 166,
+          "ratio": 0.0238,
+          "score": 0.0238,
           "status": "kosong",
           "features": {
-            "area": 37537,
-            "flatness": 0.1689,
-            "block_std": 33.25,
-            "edge_density": 0.2788,
-            "sat_mean": 0.0981,
-            "color_ratio": 0.0001,
-            "dark_ratio": 0.0094,
-            "bright_ratio": 0.2321,
-            "val_std": 0.1868
+            "area": 41624,
+            "flatness": 0.2236,
+            "block_std": 31.06,
+            "edge_density": 0.2894,
+            "sat_mean": 0.0971,
+            "color_ratio": 0.0014,
+            "dark_ratio": 0.0124,
+            "bright_ratio": 0.2361,
+            "val_std": 0.1986
           },
           "points": [
             [
-              533,
-              521
+              758,
+              518
             ],
             [
-              765,
-              520
+              1010,
+              518
             ],
             [
-              770,
-              682
-            ],
-            [
-              544,
+              1008,
               684
+            ],
+            [
+              760,
+              683
             ]
           ]
         },
         {
           "name": "slot_4",
-          "x": 770,
-          "y": 519,
-          "w": 238,
-          "h": 167,
-          "ratio": 0.0227,
-          "score": 0.0227,
+          "x": 1016,
+          "y": 517,
+          "w": 229,
+          "h": 170,
+          "ratio": 0.028,
+          "score": 0.028,
           "status": "kosong",
           "features": {
-            "area": 38657,
-            "flatness": 0.211,
-            "block_std": 31.56,
-            "edge_density": 0.2922,
-            "sat_mean": 0.098,
-            "color_ratio": 0.0015,
-            "dark_ratio": 0.0127,
-            "bright_ratio": 0.2355,
-            "val_std": 0.1958
-          },
-          "points": [
-            [
-              770,
-              520
-            ],
-            [
-              1008,
-              519
-            ],
-            [
-              1007,
-              684
-            ],
-            [
-              781,
-              686
-            ]
-          ]
-        },
-        {
-          "name": "slot_5",
-          "x": 1014,
-          "y": 519,
-          "w": 230,
-          "h": 169,
-          "ratio": 0.0275,
-          "score": 0.0275,
-          "status": "kosong",
-          "features": {
-            "area": 37676,
-            "flatness": 0.1877,
-            "block_std": 32.49,
-            "edge_density": 0.2806,
-            "sat_mean": 0.0974,
+            "area": 37560,
+            "flatness": 0.2458,
+            "block_std": 30.17,
+            "edge_density": 0.2793,
+            "sat_mean": 0.0968,
             "color_ratio": 0.0034,
-            "dark_ratio": 0.0095,
-            "bright_ratio": 0.3357,
-            "val_std": 0.1946
+            "dark_ratio": 0.0096,
+            "bright_ratio": 0.3314,
+            "val_std": 0.1978
           },
           "points": [
+            [
+              1020,
+              517
+            ],
+            [
+              1233,
+              518
+            ],
+            [
+              1245,
+              687
+            ],
             [
               1016,
-              520
-            ],
-            [
-              1232,
-              519
-            ],
-            [
-              1244,
-              686
-            ],
-            [
-              1014,
-              688
+              685
             ]
           ]
         }
       ],
       "free": 3,
-      "total": 5,
+      "total": 4,
       "threshold": 0.35
     },
     "IMG_3062.jpg": {
@@ -1932,142 +1866,115 @@
       "states": [
         {
           "name": "slot_1",
-          "x": 42,
-          "y": 521,
-          "w": 275,
-          "h": 161,
-          "ratio": 0.0707,
+          "x": 47,
+          "y": 519,
+          "w": 455,
+          "h": 164,
+          "ratio": 0.1829,
           "status": "kosong",
           "points": [
             [
-              42,
-              522
+              47,
+              519
             ],
             [
-              317,
-              521
+              502,
+              519
             ],
             [
-              294,
-              678
+              480,
+              681
             ],
             [
-              45,
-              682
+              50,
+              683
             ]
           ]
         },
         {
           "name": "slot_2",
-          "x": 307,
-          "y": 521,
-          "w": 230,
-          "h": 161,
-          "ratio": 0.2706,
+          "x": 495,
+          "y": 518,
+          "w": 255,
+          "h": 165,
+          "ratio": 0.0911,
           "status": "kosong",
           "points": [
             [
-              321,
-              521
+              501,
+              519
             ],
             [
-              521,
-              521
+              750,
+              518
             ],
             [
-              537,
-              680
-            ],
-            [
-              307,
+              749,
               682
+            ],
+            [
+              495,
+              683
             ]
           ]
         },
         {
           "name": "slot_3",
-          "x": 533,
-          "y": 520,
-          "w": 237,
-          "h": 164,
-          "ratio": 0.0893,
+          "x": 758,
+          "y": 518,
+          "w": 252,
+          "h": 166,
+          "ratio": 0.1329,
           "status": "kosong",
           "points": [
             [
-              533,
-              521
+              758,
+              518
             ],
             [
-              765,
-              520
+              1010,
+              518
             ],
             [
-              770,
-              682
-            ],
-            [
-              544,
+              1008,
               684
+            ],
+            [
+              760,
+              683
             ]
           ]
         },
         {
           "name": "slot_4",
-          "x": 770,
-          "y": 519,
-          "w": 238,
-          "h": 167,
-          "ratio": 0.1284,
+          "x": 1016,
+          "y": 517,
+          "w": 229,
+          "h": 170,
+          "ratio": 0.1198,
           "status": "kosong",
           "points": [
             [
-              770,
-              520
+              1020,
+              517
             ],
             [
-              1008,
-              519
+              1233,
+              518
             ],
             [
-              1007,
-              684
+              1245,
+              687
             ],
-            [
-              781,
-              686
-            ]
-          ]
-        },
-        {
-          "name": "slot_5",
-          "x": 1014,
-          "y": 519,
-          "w": 230,
-          "h": 169,
-          "ratio": 0.1137,
-          "status": "kosong",
-          "points": [
             [
               1016,
-              520
-            ],
-            [
-              1232,
-              519
-            ],
-            [
-              1244,
-              686
-            ],
-            [
-              1014,
-              688
+              685
             ]
           ]
         }
       ],
-      "free": 5,
-      "total": 5,
+      "free": 4,
+      "total": 4,
       "threshold": 70.0
     },
     "IMG_3062.jpg": {
@@ -2622,142 +2529,115 @@
       "states": [
         {
           "name": "slot_1",
-          "x": 42,
-          "y": 521,
-          "w": 275,
-          "h": 161,
-          "ratio": 0.3763,
+          "x": 47,
+          "y": 519,
+          "w": 455,
+          "h": 164,
+          "ratio": 0.3498,
           "status": "terisi",
           "points": [
             [
-              42,
-              522
+              47,
+              519
             ],
             [
-              317,
-              521
+              502,
+              519
             ],
             [
-              294,
-              678
+              480,
+              681
             ],
             [
-              45,
-              682
+              50,
+              683
             ]
           ]
         },
         {
           "name": "slot_2",
-          "x": 307,
-          "y": 521,
-          "w": 230,
-          "h": 161,
-          "ratio": 0.2661,
+          "x": 495,
+          "y": 518,
+          "w": 255,
+          "h": 165,
+          "ratio": 0.0864,
           "status": "kosong",
           "points": [
             [
-              321,
-              521
+              501,
+              519
             ],
             [
-              521,
-              521
+              750,
+              518
             ],
             [
-              537,
-              680
-            ],
-            [
-              307,
+              749,
               682
+            ],
+            [
+              495,
+              683
             ]
           ]
         },
         {
           "name": "slot_3",
-          "x": 533,
-          "y": 520,
-          "w": 237,
-          "h": 164,
-          "ratio": 0.0824,
+          "x": 758,
+          "y": 518,
+          "w": 252,
+          "h": 166,
+          "ratio": 0.1022,
           "status": "kosong",
           "points": [
             [
-              533,
-              521
+              758,
+              518
             ],
             [
-              765,
-              520
+              1010,
+              518
             ],
             [
-              770,
-              682
-            ],
-            [
-              544,
+              1008,
               684
+            ],
+            [
+              760,
+              683
             ]
           ]
         },
         {
           "name": "slot_4",
-          "x": 770,
-          "y": 519,
-          "w": 238,
-          "h": 167,
-          "ratio": 0.0998,
+          "x": 1016,
+          "y": 517,
+          "w": 229,
+          "h": 170,
+          "ratio": 0.1265,
           "status": "kosong",
           "points": [
             [
-              770,
-              520
+              1020,
+              517
             ],
             [
-              1008,
-              519
+              1233,
+              518
             ],
             [
-              1007,
-              684
+              1245,
+              687
             ],
-            [
-              781,
-              686
-            ]
-          ]
-        },
-        {
-          "name": "slot_5",
-          "x": 1014,
-          "y": 519,
-          "w": 230,
-          "h": 169,
-          "ratio": 0.1194,
-          "status": "kosong",
-          "points": [
             [
               1016,
-              520
-            ],
-            [
-              1232,
-              519
-            ],
-            [
-              1244,
-              686
-            ],
-            [
-              1014,
-              688
+              685
             ]
           ]
         }
       ],
-      "free": 4,
-      "total": 5,
+      "free": 3,
+      "total": 4,
       "threshold": 77.0
     },
     "IMG_3062.jpg": {
@@ -3421,201 +3301,162 @@
         {
           "name": "slot_1",
           "x": 91,
-          "y": 490,
-          "w": 270,
-          "h": 140,
-          "ratio": 0.8373,
-          "score": 0.8373,
+          "y": 487,
+          "w": 422,
+          "h": 144,
+          "ratio": 0.8233,
+          "score": 0.8233,
           "status": "terisi",
           "features": {
-            "area": 31528,
-            "flatness": 0.1975,
-            "block_std": 32.1,
-            "edge_density": 0.0994,
-            "sat_mean": 0.1273,
-            "color_ratio": 0.0907,
-            "dark_ratio": 0.4722,
-            "bright_ratio": 0.0826,
-            "val_std": 0.3034
+            "area": 55974,
+            "flatness": 0.373,
+            "block_std": 25.08,
+            "edge_density": 0.1249,
+            "sat_mean": 0.1149,
+            "color_ratio": 0.061,
+            "dark_ratio": 0.3872,
+            "bright_ratio": 0.0843,
+            "val_std": 0.2944
           },
           "points": [
             [
-              135,
-              492
+              140,
+              489
             ],
             [
-              322,
-              490
+              513,
+              487
             ],
             [
-              361,
-              625
+              509,
+              626
             ],
             [
               91,
-              630
+              631
             ]
           ]
         },
         {
           "name": "slot_2",
-          "x": 330,
-          "y": 488,
-          "w": 234,
-          "h": 140,
-          "ratio": 0.8001,
-          "score": 0.8001,
-          "status": "terisi",
+          "x": 516,
+          "y": 484,
+          "w": 250,
+          "h": 144,
+          "ratio": 0.2971,
+          "score": 0.2971,
+          "status": "kosong",
           "features": {
-            "area": 30434,
-            "flatness": 0.3967,
-            "block_std": 24.13,
-            "edge_density": 0.1689,
-            "sat_mean": 0.0972,
-            "color_ratio": 0.0164,
-            "dark_ratio": 0.2212,
-            "bright_ratio": 0.0799,
-            "val_std": 0.2634
+            "area": 33785,
+            "flatness": 0.3562,
+            "block_std": 25.75,
+            "edge_density": 0.2097,
+            "sat_mean": 0.0898,
+            "color_ratio": 0.0001,
+            "dark_ratio": 0.0123,
+            "bright_ratio": 0.1227,
+            "val_std": 0.22
           },
           "points": [
             [
-              330,
-              490
+              516,
+              487
             ],
             [
-              564,
-              488
+              746,
+              484
             ],
             [
-              560,
+              766,
               625
             ],
             [
-              356,
+              522,
               628
             ]
           ]
         },
         {
           "name": "slot_3",
-          "x": 570,
-          "y": 486,
-          "w": 215,
-          "h": 142,
-          "ratio": 0.3485,
-          "score": 0.3485,
-          "status": "kosong",
+          "x": 744,
+          "y": 483,
+          "w": 256,
+          "h": 143,
+          "ratio": 0.4149,
+          "score": 0.4149,
+          "status": "terisi",
           "features": {
-            "area": 27752,
-            "flatness": 0.3486,
-            "block_std": 26.06,
-            "edge_density": 0.2147,
-            "sat_mean": 0.0888,
-            "color_ratio": 0.0001,
-            "dark_ratio": 0.011,
-            "bright_ratio": 0.1473,
-            "val_std": 0.2244
+            "area": 33970,
+            "flatness": 0.4511,
+            "block_std": 21.96,
+            "edge_density": 0.219,
+            "sat_mean": 0.0815,
+            "color_ratio": 0.0017,
+            "dark_ratio": 0.0149,
+            "bright_ratio": 0.1156,
+            "val_std": 0.23
           },
           "points": [
             [
-              570,
-              488
+              744,
+              484
             ],
             [
-              751,
-              486
+              1000,
+              483
             ],
             [
-              785,
+              997,
               625
             ],
             [
-              573,
-              628
+              778,
+              626
             ]
           ]
         },
         {
           "name": "slot_4",
-          "x": 758,
-          "y": 484,
-          "w": 239,
-          "h": 144,
-          "ratio": 0.3628,
-          "score": 0.3628,
+          "x": 1005,
+          "y": 481,
+          "w": 206,
+          "h": 145,
+          "ratio": 0.4267,
+          "score": 0.4267,
           "status": "terisi",
           "features": {
-            "area": 31729,
-            "flatness": 0.422,
-            "block_std": 23.12,
-            "edge_density": 0.2252,
-            "sat_mean": 0.0829,
-            "color_ratio": 0.0019,
-            "dark_ratio": 0.0153,
-            "bright_ratio": 0.1117,
-            "val_std": 0.2259
+            "area": 29241,
+            "flatness": 0.4648,
+            "block_std": 21.41,
+            "edge_density": 0.1897,
+            "sat_mean": 0.0826,
+            "color_ratio": 0.0043,
+            "dark_ratio": 0.0105,
+            "bright_ratio": 0.2104,
+            "val_std": 0.23
           },
           "points": [
             [
-              758,
-              486
-            ],
-            [
-              997,
-              484
-            ],
-            [
-              995,
-              625
-            ],
-            [
-              790,
-              628
-            ]
-          ]
-        },
-        {
-          "name": "slot_5",
-          "x": 1002,
-          "y": 482,
-          "w": 209,
-          "h": 146,
-          "ratio": 0.423,
-          "score": 0.423,
-          "status": "terisi",
-          "features": {
-            "area": 29432,
-            "flatness": 0.4285,
-            "block_std": 22.86,
-            "edge_density": 0.1928,
-            "sat_mean": 0.0831,
-            "color_ratio": 0.004,
-            "dark_ratio": 0.0104,
-            "bright_ratio": 0.2117,
-            "val_std": 0.2298
-          },
-          "points": [
-            [
-              1006,
-              484
-            ],
-            [
-              1203,
+              1010,
               482
             ],
             [
-              1211,
-              625
+              1207,
+              481
             ],
             [
-              1002,
-              628
+              1211,
+              626
+            ],
+            [
+              1005,
+              626
             ]
           ]
         }
       ],
       "free": 1,
-      "total": 5,
+      "total": 4,
       "threshold": 0.35
     },
     "IMG_3062.jpg": {
@@ -4398,202 +4239,163 @@
       "states": [
         {
           "name": "slot_1",
-          "x": 42,
-          "y": 521,
-          "w": 275,
-          "h": 161,
-          "ratio": 0.8494,
-          "score": 0.8494,
+          "x": 47,
+          "y": 519,
+          "w": 455,
+          "h": 164,
+          "ratio": 0.8475,
+          "score": 0.8475,
           "status": "terisi",
           "features": {
-            "area": 41877,
-            "flatness": 0.3906,
-            "block_std": 24.37,
+            "area": 72607,
+            "flatness": 0.3778,
+            "block_std": 24.89,
             "edge_density": 0.0,
-            "sat_mean": 0.106,
-            "color_ratio": 0.0459,
-            "dark_ratio": 0.2947,
-            "bright_ratio": 0.0439,
-            "val_std": 0.27
+            "sat_mean": 0.1036,
+            "color_ratio": 0.0342,
+            "dark_ratio": 0.2785,
+            "bright_ratio": 0.0706,
+            "val_std": 0.2696
           },
           "points": [
             [
-              42,
-              522
+              47,
+              519
             ],
             [
-              317,
-              521
+              502,
+              519
             ],
             [
-              294,
-              678
+              480,
+              681
             ],
             [
-              45,
-              682
+              50,
+              683
             ]
           ]
         },
         {
           "name": "slot_2",
-          "x": 307,
-          "y": 521,
-          "w": 230,
-          "h": 161,
-          "ratio": 0.8192,
-          "score": 0.8192,
-          "status": "terisi",
+          "x": 495,
+          "y": 518,
+          "w": 255,
+          "h": 165,
+          "ratio": 0.0,
+          "score": 0.0,
+          "status": "kosong",
           "features": {
-            "area": 34707,
-            "flatness": 0.3025,
-            "block_std": 27.9,
+            "area": 41452,
+            "flatness": 0.2213,
+            "block_std": 31.15,
             "edge_density": 0.0,
-            "sat_mean": 0.1018,
-            "color_ratio": 0.015,
-            "dark_ratio": 0.2141,
-            "bright_ratio": 0.1267,
-            "val_std": 0.2582
+            "sat_mean": 0.0978,
+            "color_ratio": 0.0001,
+            "dark_ratio": 0.0105,
+            "bright_ratio": 0.222,
+            "val_std": 0.1878
           },
           "points": [
             [
-              321,
-              521
+              501,
+              519
             ],
             [
-              521,
-              521
+              750,
+              518
             ],
             [
-              537,
-              680
-            ],
-            [
-              307,
+              749,
               682
+            ],
+            [
+              495,
+              683
             ]
           ]
         },
         {
           "name": "slot_3",
-          "x": 533,
-          "y": 520,
-          "w": 237,
-          "h": 164,
-          "ratio": 0.0,
-          "score": 0.0,
+          "x": 758,
+          "y": 518,
+          "w": 252,
+          "h": 166,
+          "ratio": 0.0002,
+          "score": 0.0002,
           "status": "kosong",
           "features": {
-            "area": 37537,
-            "flatness": 0.1689,
-            "block_std": 33.25,
+            "area": 41624,
+            "flatness": 0.2236,
+            "block_std": 31.06,
             "edge_density": 0.0,
-            "sat_mean": 0.0981,
-            "color_ratio": 0.0001,
-            "dark_ratio": 0.0094,
-            "bright_ratio": 0.2321,
-            "val_std": 0.1868
+            "sat_mean": 0.0971,
+            "color_ratio": 0.0014,
+            "dark_ratio": 0.0124,
+            "bright_ratio": 0.2361,
+            "val_std": 0.1986
           },
           "points": [
             [
-              533,
-              521
+              758,
+              518
             ],
             [
-              765,
-              520
+              1010,
+              518
             ],
             [
-              770,
-              682
-            ],
-            [
-              544,
+              1008,
               684
+            ],
+            [
+              760,
+              683
             ]
           ]
         },
         {
           "name": "slot_4",
-          "x": 770,
-          "y": 519,
-          "w": 238,
-          "h": 167,
-          "ratio": 0.0002,
-          "score": 0.0002,
-          "status": "kosong",
-          "features": {
-            "area": 38657,
-            "flatness": 0.211,
-            "block_std": 31.56,
-            "edge_density": 0.0,
-            "sat_mean": 0.098,
-            "color_ratio": 0.0015,
-            "dark_ratio": 0.0127,
-            "bright_ratio": 0.2355,
-            "val_std": 0.1958
-          },
-          "points": [
-            [
-              770,
-              520
-            ],
-            [
-              1008,
-              519
-            ],
-            [
-              1007,
-              684
-            ],
-            [
-              781,
-              686
-            ]
-          ]
-        },
-        {
-          "name": "slot_5",
-          "x": 1014,
-          "y": 519,
-          "w": 230,
-          "h": 169,
+          "x": 1016,
+          "y": 517,
+          "w": 229,
+          "h": 170,
           "ratio": 0.0005,
           "score": 0.0005,
           "status": "kosong",
           "features": {
-            "area": 37676,
-            "flatness": 0.1877,
-            "block_std": 32.49,
+            "area": 37560,
+            "flatness": 0.2458,
+            "block_std": 30.17,
             "edge_density": 0.0,
-            "sat_mean": 0.0974,
+            "sat_mean": 0.0968,
             "color_ratio": 0.0034,
-            "dark_ratio": 0.0095,
-            "bright_ratio": 0.3357,
-            "val_std": 0.1946
+            "dark_ratio": 0.0096,
+            "bright_ratio": 0.3314,
+            "val_std": 0.1978
           },
           "points": [
             [
+              1020,
+              517
+            ],
+            [
+              1233,
+              518
+            ],
+            [
+              1245,
+              687
+            ],
+            [
               1016,
-              520
-            ],
-            [
-              1232,
-              519
-            ],
-            [
-              1244,
-              686
-            ],
-            [
-              1014,
-              688
+              685
             ]
           ]
         }
       ],
       "free": 3,
-      "total": 5,
+      "total": 4,
       "threshold": 0.35
     },
     "IMG_3062.jpg": {
@@ -5376,202 +5178,163 @@
       "states": [
         {
           "name": "slot_1",
-          "x": 42,
-          "y": 521,
-          "w": 275,
-          "h": 161,
-          "ratio": 0.9298,
-          "score": 0.9298,
+          "x": 47,
+          "y": 519,
+          "w": 455,
+          "h": 164,
+          "ratio": 0.9196,
+          "score": 0.9196,
           "status": "terisi",
           "features": {
-            "area": 41877,
-            "flatness": 0.3906,
-            "block_std": 24.37,
-            "edge_density": 0.1557,
-            "sat_mean": 0.106,
-            "color_ratio": 0.0459,
-            "dark_ratio": 0.2947,
-            "bright_ratio": 0.0439,
-            "val_std": 0.27
+            "area": 72607,
+            "flatness": 0.3778,
+            "block_std": 24.89,
+            "edge_density": 0.1783,
+            "sat_mean": 0.1036,
+            "color_ratio": 0.0342,
+            "dark_ratio": 0.2785,
+            "bright_ratio": 0.0706,
+            "val_std": 0.2696
           },
           "points": [
             [
-              42,
-              522
+              47,
+              519
             ],
             [
-              317,
-              521
+              502,
+              519
             ],
             [
-              294,
-              678
+              480,
+              681
             ],
             [
-              45,
-              682
+              50,
+              683
             ]
           ]
         },
         {
           "name": "slot_2",
-          "x": 307,
-          "y": 521,
-          "w": 230,
-          "h": 161,
-          "ratio": 0.8735,
-          "score": 0.8735,
-          "status": "terisi",
+          "x": 495,
+          "y": 518,
+          "w": 255,
+          "h": 165,
+          "ratio": 0.0335,
+          "score": 0.0335,
+          "status": "kosong",
           "features": {
-            "area": 34707,
-            "flatness": 0.3025,
-            "block_std": 27.9,
-            "edge_density": 0.2245,
-            "sat_mean": 0.1018,
-            "color_ratio": 0.015,
-            "dark_ratio": 0.2141,
-            "bright_ratio": 0.1267,
-            "val_std": 0.2582
+            "area": 41452,
+            "flatness": 0.2213,
+            "block_std": 31.15,
+            "edge_density": 0.2757,
+            "sat_mean": 0.0978,
+            "color_ratio": 0.0001,
+            "dark_ratio": 0.0105,
+            "bright_ratio": 0.222,
+            "val_std": 0.1878
           },
           "points": [
             [
-              321,
-              521
+              501,
+              519
             ],
             [
-              521,
-              521
+              750,
+              518
             ],
             [
-              537,
-              680
-            ],
-            [
-              307,
+              749,
               682
+            ],
+            [
+              495,
+              683
             ]
           ]
         },
         {
           "name": "slot_3",
-          "x": 533,
-          "y": 520,
-          "w": 237,
-          "h": 164,
-          "ratio": 0.0321,
-          "score": 0.0321,
+          "x": 758,
+          "y": 518,
+          "w": 252,
+          "h": 166,
+          "ratio": 0.0273,
+          "score": 0.0273,
           "status": "kosong",
           "features": {
-            "area": 37537,
-            "flatness": 0.1689,
-            "block_std": 33.25,
-            "edge_density": 0.2788,
-            "sat_mean": 0.0981,
-            "color_ratio": 0.0001,
-            "dark_ratio": 0.0094,
-            "bright_ratio": 0.2321,
-            "val_std": 0.1868
+            "area": 41624,
+            "flatness": 0.2236,
+            "block_std": 31.06,
+            "edge_density": 0.2894,
+            "sat_mean": 0.0971,
+            "color_ratio": 0.0014,
+            "dark_ratio": 0.0124,
+            "bright_ratio": 0.2361,
+            "val_std": 0.1986
           },
           "points": [
             [
-              533,
-              521
+              758,
+              518
             ],
             [
-              765,
-              520
+              1010,
+              518
             ],
             [
-              770,
-              682
-            ],
-            [
-              544,
+              1008,
               684
+            ],
+            [
+              760,
+              683
             ]
           ]
         },
         {
           "name": "slot_4",
-          "x": 770,
-          "y": 519,
-          "w": 238,
-          "h": 167,
-          "ratio": 0.0261,
-          "score": 0.0261,
+          "x": 1016,
+          "y": 517,
+          "w": 229,
+          "h": 170,
+          "ratio": 0.0319,
+          "score": 0.0319,
           "status": "kosong",
           "features": {
-            "area": 38657,
-            "flatness": 0.211,
-            "block_std": 31.56,
-            "edge_density": 0.2922,
-            "sat_mean": 0.098,
-            "color_ratio": 0.0015,
-            "dark_ratio": 0.0127,
-            "bright_ratio": 0.2355,
-            "val_std": 0.1958
-          },
-          "points": [
-            [
-              770,
-              520
-            ],
-            [
-              1008,
-              519
-            ],
-            [
-              1007,
-              684
-            ],
-            [
-              781,
-              686
-            ]
-          ]
-        },
-        {
-          "name": "slot_5",
-          "x": 1014,
-          "y": 519,
-          "w": 230,
-          "h": 169,
-          "ratio": 0.0313,
-          "score": 0.0313,
-          "status": "kosong",
-          "features": {
-            "area": 37676,
-            "flatness": 0.1877,
-            "block_std": 32.49,
-            "edge_density": 0.2806,
-            "sat_mean": 0.0974,
+            "area": 37560,
+            "flatness": 0.2458,
+            "block_std": 30.17,
+            "edge_density": 0.2793,
+            "sat_mean": 0.0968,
             "color_ratio": 0.0034,
-            "dark_ratio": 0.0095,
-            "bright_ratio": 0.3357,
-            "val_std": 0.1946
+            "dark_ratio": 0.0096,
+            "bright_ratio": 0.3314,
+            "val_std": 0.1978
           },
           "points": [
+            [
+              1020,
+              517
+            ],
+            [
+              1233,
+              518
+            ],
+            [
+              1245,
+              687
+            ],
             [
               1016,
-              520
-            ],
-            [
-              1232,
-              519
-            ],
-            [
-              1244,
-              686
-            ],
-            [
-              1014,
-              688
+              685
             ]
           ]
         }
       ],
       "free": 3,
-      "total": 5,
+      "total": 4,
       "threshold": 0.35
     },
     "IMG_3062.jpg": {
@@ -6354,202 +6117,163 @@
       "states": [
         {
           "name": "slot_1",
-          "x": 42,
-          "y": 521,
-          "w": 275,
-          "h": 161,
-          "ratio": 0.8398,
-          "score": 0.8398,
+          "x": 47,
+          "y": 519,
+          "w": 455,
+          "h": 164,
+          "ratio": 0.8286,
+          "score": 0.8286,
           "status": "terisi",
           "features": {
-            "area": 41877,
-            "flatness": 0.6357,
-            "block_std": 14.57,
-            "edge_density": 0.0772,
-            "sat_mean": 0.106,
-            "color_ratio": 0.0459,
-            "dark_ratio": 0.2947,
-            "bright_ratio": 0.0439,
-            "val_std": 0.2638
+            "area": 72607,
+            "flatness": 0.6309,
+            "block_std": 14.76,
+            "edge_density": 0.1018,
+            "sat_mean": 0.1036,
+            "color_ratio": 0.0342,
+            "dark_ratio": 0.2785,
+            "bright_ratio": 0.0706,
+            "val_std": 0.2682
           },
           "points": [
             [
-              42,
-              522
+              47,
+              519
             ],
             [
-              317,
-              521
+              502,
+              519
             ],
             [
-              294,
-              678
+              480,
+              681
             ],
             [
-              45,
-              682
+              50,
+              683
             ]
           ]
         },
         {
           "name": "slot_2",
-          "x": 307,
-          "y": 521,
-          "w": 230,
-          "h": 161,
-          "ratio": 0.8099,
-          "score": 0.8099,
-          "status": "terisi",
+          "x": 495,
+          "y": 518,
+          "w": 255,
+          "h": 165,
+          "ratio": 0.0583,
+          "score": 0.0583,
+          "status": "kosong",
           "features": {
-            "area": 34707,
-            "flatness": 0.625,
-            "block_std": 15.0,
-            "edge_density": 0.1432,
-            "sat_mean": 0.1018,
-            "color_ratio": 0.015,
-            "dark_ratio": 0.2141,
-            "bright_ratio": 0.1267,
-            "val_std": 0.2615
+            "area": 41452,
+            "flatness": 0.6324,
+            "block_std": 14.7,
+            "edge_density": 0.2004,
+            "sat_mean": 0.0978,
+            "color_ratio": 0.0001,
+            "dark_ratio": 0.0105,
+            "bright_ratio": 0.222,
+            "val_std": 0.1344
           },
           "points": [
             [
-              321,
-              521
+              501,
+              519
             ],
             [
-              521,
-              521
+              750,
+              518
             ],
             [
-              537,
-              680
-            ],
-            [
-              307,
+              749,
               682
+            ],
+            [
+              495,
+              683
             ]
           ]
         },
         {
           "name": "slot_3",
-          "x": 533,
-          "y": 520,
-          "w": 237,
-          "h": 164,
-          "ratio": 0.0562,
-          "score": 0.0562,
+          "x": 758,
+          "y": 518,
+          "w": 252,
+          "h": 166,
+          "ratio": 0.0581,
+          "score": 0.0581,
           "status": "kosong",
           "features": {
-            "area": 37537,
-            "flatness": 0.627,
-            "block_std": 14.92,
-            "edge_density": 0.2058,
-            "sat_mean": 0.0981,
-            "color_ratio": 0.0001,
-            "dark_ratio": 0.0094,
-            "bright_ratio": 0.2321,
-            "val_std": 0.13
+            "area": 41624,
+            "flatness": 0.633,
+            "block_std": 14.68,
+            "edge_density": 0.2014,
+            "sat_mean": 0.0971,
+            "color_ratio": 0.0014,
+            "dark_ratio": 0.0124,
+            "bright_ratio": 0.2361,
+            "val_std": 0.1427
           },
           "points": [
             [
-              533,
-              521
+              758,
+              518
             ],
             [
-              765,
-              520
+              1010,
+              518
             ],
             [
-              770,
-              682
-            ],
-            [
-              544,
+              1008,
               684
+            ],
+            [
+              760,
+              683
             ]
           ]
         },
         {
           "name": "slot_4",
-          "x": 770,
-          "y": 519,
-          "w": 238,
-          "h": 167,
-          "ratio": 0.0574,
-          "score": 0.0574,
+          "x": 1016,
+          "y": 517,
+          "w": 229,
+          "h": 170,
+          "ratio": 0.0701,
+          "score": 0.0701,
           "status": "kosong",
           "features": {
-            "area": 38657,
-            "flatness": 0.6302,
-            "block_std": 14.79,
-            "edge_density": 0.2031,
-            "sat_mean": 0.098,
-            "color_ratio": 0.0015,
-            "dark_ratio": 0.0127,
-            "bright_ratio": 0.2355,
-            "val_std": 0.1394
-          },
-          "points": [
-            [
-              770,
-              520
-            ],
-            [
-              1008,
-              519
-            ],
-            [
-              1007,
-              684
-            ],
-            [
-              781,
-              686
-            ]
-          ]
-        },
-        {
-          "name": "slot_5",
-          "x": 1014,
-          "y": 519,
-          "w": 230,
-          "h": 169,
-          "ratio": 0.0693,
-          "score": 0.0693,
-          "status": "kosong",
-          "features": {
-            "area": 37676,
-            "flatness": 0.6127,
-            "block_std": 15.49,
-            "edge_density": 0.1734,
-            "sat_mean": 0.0974,
+            "area": 37560,
+            "flatness": 0.6242,
+            "block_std": 15.03,
+            "edge_density": 0.1712,
+            "sat_mean": 0.0968,
             "color_ratio": 0.0034,
-            "dark_ratio": 0.0095,
-            "bright_ratio": 0.3357,
-            "val_std": 0.138
+            "dark_ratio": 0.0096,
+            "bright_ratio": 0.3314,
+            "val_std": 0.1428
           },
           "points": [
+            [
+              1020,
+              517
+            ],
+            [
+              1233,
+              518
+            ],
+            [
+              1245,
+              687
+            ],
             [
               1016,
-              520
-            ],
-            [
-              1232,
-              519
-            ],
-            [
-              1244,
-              686
-            ],
-            [
-              1014,
-              688
+              685
             ]
           ]
         }
       ],
       "free": 3,
-      "total": 5,
+      "total": 4,
       "threshold": 0.35
     },
     "IMG_3062.jpg": {
@@ -7332,202 +7056,163 @@
       "states": [
         {
           "name": "slot_1",
-          "x": 42,
-          "y": 521,
-          "w": 275,
-          "h": 161,
-          "ratio": 0.7923,
-          "score": 0.7923,
+          "x": 47,
+          "y": 519,
+          "w": 455,
+          "h": 164,
+          "ratio": 0.7822,
+          "score": 0.7822,
           "status": "terisi",
           "features": {
-            "area": 41877,
-            "flatness": 0.1024,
-            "block_std": 35.9,
-            "edge_density": 0.1992,
-            "sat_mean": 0.106,
-            "color_ratio": 0.0459,
-            "dark_ratio": 0.2947,
-            "bright_ratio": 0.0439,
-            "val_std": 0.281
+            "area": 72607,
+            "flatness": 0.0908,
+            "block_std": 36.37,
+            "edge_density": 0.2209,
+            "sat_mean": 0.1036,
+            "color_ratio": 0.0342,
+            "dark_ratio": 0.2785,
+            "bright_ratio": 0.0706,
+            "val_std": 0.2813
           },
           "points": [
             [
-              42,
-              522
+              47,
+              519
             ],
             [
-              317,
-              521
+              502,
+              519
             ],
             [
-              294,
-              678
+              480,
+              681
             ],
             [
-              45,
-              682
+              50,
+              683
             ]
           ]
         },
         {
           "name": "slot_2",
-          "x": 307,
-          "y": 521,
-          "w": 230,
-          "h": 161,
-          "ratio": 0.7595,
-          "score": 0.7595,
-          "status": "terisi",
+          "x": 495,
+          "y": 518,
+          "w": 255,
+          "h": 165,
+          "ratio": 0.3406,
+          "score": 0.3406,
+          "status": "kosong",
           "features": {
-            "area": 34707,
+            "area": 41452,
             "flatness": 0.0,
-            "block_std": 41.13,
-            "edge_density": 0.2726,
-            "sat_mean": 0.1018,
-            "color_ratio": 0.015,
-            "dark_ratio": 0.2141,
-            "bright_ratio": 0.1267,
-            "val_std": 0.2736
+            "block_std": 43.52,
+            "edge_density": 0.3437,
+            "sat_mean": 0.0978,
+            "color_ratio": 0.0001,
+            "dark_ratio": 0.0105,
+            "bright_ratio": 0.222,
+            "val_std": 0.2279
           },
           "points": [
             [
-              321,
-              521
+              501,
+              519
             ],
             [
-              521,
-              521
+              750,
+              518
             ],
             [
-              537,
-              680
-            ],
-            [
-              307,
+              749,
               682
+            ],
+            [
+              495,
+              683
             ]
           ]
         },
         {
           "name": "slot_3",
-          "x": 533,
-          "y": 520,
-          "w": 237,
-          "h": 164,
-          "ratio": 0.3452,
-          "score": 0.3452,
-          "status": "kosong",
+          "x": 758,
+          "y": 518,
+          "w": 252,
+          "h": 166,
+          "ratio": 0.4632,
+          "score": 0.4632,
+          "status": "terisi",
           "features": {
-            "area": 37537,
+            "area": 41624,
             "flatness": 0.0,
-            "block_std": 46.84,
-            "edge_density": 0.3475,
-            "sat_mean": 0.0981,
-            "color_ratio": 0.0001,
-            "dark_ratio": 0.0094,
-            "bright_ratio": 0.2321,
-            "val_std": 0.2284
+            "block_std": 45.94,
+            "edge_density": 0.3376,
+            "sat_mean": 0.0971,
+            "color_ratio": 0.0014,
+            "dark_ratio": 0.0124,
+            "bright_ratio": 0.2361,
+            "val_std": 0.2378
           },
           "points": [
             [
-              533,
-              521
+              758,
+              518
             ],
             [
-              765,
-              520
+              1010,
+              518
             ],
             [
-              770,
-              682
-            ],
-            [
-              544,
+              1008,
               684
+            ],
+            [
+              760,
+              683
             ]
           ]
         },
         {
           "name": "slot_4",
-          "x": 770,
-          "y": 519,
-          "w": 238,
-          "h": 167,
-          "ratio": 0.4374,
-          "score": 0.4374,
+          "x": 1016,
+          "y": 517,
+          "w": 229,
+          "h": 170,
+          "ratio": 0.4989,
+          "score": 0.4989,
           "status": "terisi",
           "features": {
-            "area": 38657,
+            "area": 37560,
             "flatness": 0.0,
-            "block_std": 46.19,
-            "edge_density": 0.3386,
-            "sat_mean": 0.098,
-            "color_ratio": 0.0015,
-            "dark_ratio": 0.0127,
-            "bright_ratio": 0.2355,
-            "val_std": 0.2357
-          },
-          "points": [
-            [
-              770,
-              520
-            ],
-            [
-              1008,
-              519
-            ],
-            [
-              1007,
-              684
-            ],
-            [
-              781,
-              686
-            ]
-          ]
-        },
-        {
-          "name": "slot_5",
-          "x": 1014,
-          "y": 519,
-          "w": 230,
-          "h": 169,
-          "ratio": 0.4728,
-          "score": 0.4728,
-          "status": "terisi",
-          "features": {
-            "area": 37676,
-            "flatness": 0.0,
-            "block_std": 49.52,
-            "edge_density": 0.3385,
-            "sat_mean": 0.0974,
+            "block_std": 47.38,
+            "edge_density": 0.3399,
+            "sat_mean": 0.0968,
             "color_ratio": 0.0034,
-            "dark_ratio": 0.0095,
-            "bright_ratio": 0.3357,
-            "val_std": 0.2386
+            "dark_ratio": 0.0096,
+            "bright_ratio": 0.3314,
+            "val_std": 0.2408
           },
           "points": [
+            [
+              1020,
+              517
+            ],
+            [
+              1233,
+              518
+            ],
+            [
+              1245,
+              687
+            ],
             [
               1016,
-              520
-            ],
-            [
-              1232,
-              519
-            ],
-            [
-              1244,
-              686
-            ],
-            [
-              1014,
-              688
+              685
             ]
           ]
         }
       ],
       "free": 1,
-      "total": 5,
+      "total": 4,
       "threshold": 0.35
     },
     "IMG_3062.jpg": {
