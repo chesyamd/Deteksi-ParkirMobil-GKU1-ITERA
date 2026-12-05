@@ -1,6 +1,8 @@
 # Web Hasil Deteksi (Statis)
 
 Situs statis untuk menampilkan **5 foto uji** beserta **overlay hasil deteksi**.
+Ada input upload: pengunjung mengunggah foto mentah, lalu situs mencocokkannya
+ke salah satu dari 5 foto uji dan menampilkan overlay yang sudah dihitung.
 Tidak butuh backend/server: semua berupa file statis, jadi bisa diakses siapa
 saja lewat hosting gratis.
 
@@ -43,6 +45,24 @@ web/
 Teman UI/UX cukup membaca `manifest.json` ini, lalu membuat tampilan sendiri
 (boleh pakai React/Vue/HTML apa pun). `index.html` hanya contoh baseline yang
 memakai `manifest.js`.
+
+## Cara kerja input upload
+
+1. Pengunjung klik **Upload foto mentah** lalu memilih foto.
+2. Situs mencocokkan foto itu ke 5 foto uji:
+   - berdasarkan **nama file** (`IMG_3050.jpg` dst.), atau
+   - berdasarkan **kemiripan gambar** (perceptual hash di browser), untuk file
+     yang sudah di-rename/re-encode.
+3. Kalau cocok, tampil overlay + ringkasan slot foto tersebut.
+4. Kalau bukan salah satu dari 5 foto uji, muncul pesan "Foto tidak dikenali".
+
+Karena tanpa backend, situs **tidak** melakukan deteksi baru; ia hanya
+menampilkan hasil yang sudah dihitung untuk 5 foto uji. Untuk deteksi foto baru
+sembarang, diperlukan backend.
+
+Catatan: pencocokan via kemiripan gambar paling andal saat situs diakses lewat
+HTTP (bukan `file://`), karena canvas bisa membaca gambar. Lewat `file://`,
+pencocokan tetap jalan lewat nama file.
 
 ## Hosting agar bisa diakses siapa saja
 

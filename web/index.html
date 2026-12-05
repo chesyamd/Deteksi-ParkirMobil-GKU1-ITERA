@@ -62,6 +62,30 @@
   .thumb .t-id { font-weight: 600; font-size: 14px; }
   .thumb .t-meta { color: var(--muted); font-size: 12px; }
   .viewer { display: grid; gap: 18px; }
+  .upload {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px dashed #2f3c66;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .upload label {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: filter .15s;
+  }
+  .upload label:hover { filter: brightness(1.1); }
+  .upload input[type=file] { display: none; }
+  .upload .status { color: var(--muted); font-size: 13px; }
+  .upload .status.ok { color: var(--free); }
+  .upload .status.err { color: var(--occ); }
   .stage { background: var(--panel); border-radius: var(--radius); padding: 14px; }
   .compare {
     --pos: 50%;
@@ -192,6 +216,11 @@
 <main class="studio">
   <aside class="rail" id="rail" aria-label="Daftar foto uji"></aside>
   <section class="viewer">
+    <div class="upload">
+      <label for="fileInput">Upload foto mentah</label>
+      <input id="fileInput" type="file" accept="image/*">
+      <span class="status" id="uploadStatus">Pilih foto mentah yang sudah diuji untuk melihat hasil deteksinya.</span>
+    </div>
     <div class="stage">
       <div class="compare" id="compare">
         <img class="layer" id="imgRaw" alt="Foto mentah">
@@ -238,6 +267,11 @@
     var free = document.getElementById("free");
     var occupied = document.getElementById("occupied");
     var slots = document.getElementById("slots");
+    var fileInput = document.getElementById("fileInput");
+    var uploadStatus = document.getElementById("uploadStatus");
+    var btnById = {};
+    var refHashes = {};
+    var hashesReady = Promise.resolve();
 
     if (M) {
       if (M.title) title.textContent = M.title;
@@ -272,7 +306,8 @@
       Array.prototype.forEach.call(rail.children, function (el) {
         el.classList.remove("active");
       });
-      if (btn) btn.classList.add("active");
+      var activeBtn = btn || btnById[photo.id];
+      if (activeBtn) activeBtn.classList.add("active");
       imgRaw.src = photo.raw;
       imgOverlay.src = photo.overlay;
       imgRaw.alt = "Foto mentah " + photo.id;
@@ -308,17 +343,122 @@
         btn.appendChild(img);
         btn.appendChild(info);
         btn.addEventListener("click", function () { select(photo, btn); });
+        btnById[photo.id] = btn;
         rail.appendChild(btn);
         if (index === 0) select(photo, btn);
       });
     }
+
+    function loadImage(src) {
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function dHash(img) {
+      var c = document.createElement("canvas");
+      c.width = 9; c.height = 8;
+      var ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0, 9, 8);
+      var d = ctx.getImageData(0, 0, 9, 8).data;
+      var bits = "";
+      for (var y = 0; y < 8; y++) {
+        for (var x = 0; x < 8; x++) {
+          var i = (y * 9 + x) * 4;
+          var l1 = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
+          var l2 = d[i + 4] * 0.299 + d[i + 5] * 0.587 + d[i + 6] * 0.114;
+          bits += l1 > l2 ? "1" : "0";
+        }
+      }
+      return bits;
+    }
+
+    function hamming(a, b) {
+      var n = 0;
+      for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) n++;
+      return n;
+    }
+
+    function setStatus(msg, kind) {
+      uploadStatus.textContent = msg;
+      uploadStatus.className = "status" + (kind ? " " + kind : "");
+    }
+
+    function fileToImage(file) {
+      return new Promise(function (resolve, reject) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("gagal baca gambar")); };
+        img.src = url;
+      });
+    }
+
+    function matchByFilename(name) {
+      var base = name.replace(/\.[^.]+$/, "");
+      for (var i = 0; i < M.photos.length; i++) {
+        if (M.photos[i].id === base) return M.photos[i];
+      }
+      return null;
+    }
+
+    function handleUpload(file) {
+      if (!file || !/^image\//.test(file.type)) {
+        setStatus("File harus berupa gambar.", "err");
+        return;
+      }
+      var byName = matchByFilename(file.name);
+      if (byName) {
+        select(byName);
+        setStatus("Cocok: " + byName.id + " (berdasarkan nama file).", "ok");
+        return;
+      }
+      setStatus("Sedang mencocokkan " + file.name + " ...", "");
+      hashesReady.then(function () {
+        return fileToImage(file);
+      }).then(function (img) {
+        var target = dHash(img);
+        var best = null, bestDist = 999;
+        M.photos.forEach(function (p) {
+          if (!refHashes[p.id]) return;
+          var dist = hamming(target, refHashes[p.id]);
+          if (dist < bestDist) { bestDist = dist; best = p; }
+        });
+        if (best && bestDist <= 12) {
+          select(best);
+          setStatus("Cocok: " + best.id + " (kemiripan " + (64 - bestDist) + "/64).", "ok");
+        } else {
+          setStatus("Foto tidak dikenali. Saat ini hanya 5 foto uji yang punya hasil.", "err");
+        }
+      }).catch(function () {
+        setStatus("Gagal membaca gambar. Coba file lain.", "err");
+      });
+    }
+
+    function computeHashes() {
+      hashesReady = Promise.all(M.photos.map(function (p) {
+        return loadImage(p.raw).then(function (img) {
+          try { refHashes[p.id] = dHash(img); } catch (e) {}
+        }).catch(function () {});
+      }));
+    }
+
+    fileInput.addEventListener("change", function () {
+      if (fileInput.files && fileInput.files[0]) handleUpload(fileInput.files[0]);
+    });
 
     slider.addEventListener("input", function () { setPos(slider.value); });
     Array.prototype.forEach.call(document.querySelectorAll(".controls button"), function (b) {
       b.addEventListener("click", function () { setPos(Number(b.dataset.pos)); });
     });
 
-    if (M && M.photos && M.photos.length) buildRail();
+    if (M && M.photos && M.photos.length) {
+      buildRail();
+      computeHashes();
+    }
   })();
 </script>
 </body>
