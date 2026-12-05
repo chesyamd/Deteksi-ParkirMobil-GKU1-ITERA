@@ -15,7 +15,17 @@ web/
   data/manifest.js        # manifest.json dibungkus window.MANIFEST (agar bisa dibuka via file://)
   assets/raw/             # 5 foto mentah (input)
   assets/overlays/        # 5 overlay hasil deteksi (output)
+  assets/raw.zip          # arsip 5 foto mentah untuk diunduh
 ```
+
+## Tampilan
+
+Ada dua tab:
+
+- **Deteksi** (default): berisi input upload. Hasil baru muncul setelah ada foto
+  yang di-upload atau dipilih. Sebelum itu tampil status kosong.
+- **Galeri**: daftar 5 foto uji dalam grid terpisah. Klik salah satu untuk
+  melihat hasilnya di tab Deteksi.
 
 ## Lihat langsung
 
