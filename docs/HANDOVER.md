@@ -17,9 +17,10 @@ dan akurasi deteksi**. Baca dulu bagian "Status jujur" sebelum mengubah apa pun.
 - Pipeline end-to-end berjalan: pilih adegan -> registrasi -> snap ke garis
   putih -> pra-pemrosesan (blur+CLAHE) -> klasifikasi slot -> overlay.
 - 5 foto berlabel (24 slot) mencapai akurasi 100% pada konfigurasi usulan.
-- Baseline (bgsub tanpa registrasi/median/pra-proses/morfologi/snap) = 83.33%.
-- Ablasi kini bermakna: tanpa registrasi = 83.33%, tanpa blur = 79.17%,
-  bgsub tanpa median = 66.67%; tanpa tepi/warna/CLAHE = 100% (di data ini).
+- Baseline (bgsub tanpa registrasi/median/pra-proses/morfologi/snap) = 87.50%.
+- Ablasi kini bermakna: tanpa registrasi = 91.67%, tanpa blur = 79.17%,
+  pembanding bgsub = 58.33%, bgsub tanpa median = 62.50%; tanpa tepi/warna/CLAHE
+  = 100% (di data ini).
 - Tes otomatis: 51 passed.
 
 **Yang BELUM presisi (ini alasan handover):**
@@ -35,9 +36,10 @@ dan akurasi deteksi**. Baca dulu bagian "Status jujur" sebelum mengubah apa pun.
    generalisasi.
 5. **2 foto belum punya adegan cocok**: `IMG_3043`, `IMG_3023` (ditolak).
    `IMG_3007` sudah masuk ground truth (5 slot, benar semua).
-6. **Mobil warna terang (silver) kontrasnya rendah** (~0.40). Ambang 0.35
-   dipilih (batas atas plateau 0.25-0.35 yang masih 100%) agar tetap terdeteksi;
-   mobil lebih terang dari itu berisiko false negative.
+6. **Mobil warna terang (silver/olive) kontrasnya paling rendah**. Ambang 0.35
+   dipilih di tengah plateau sensitivitas 0.25-0.40 (100% di data berlabel);
+   mulai 0.45 muncul false negative (olive ~0.42). Mobil lebih terang berisiko
+   false negative.
 7. **Ground truth pernah salah** dan sudah diperbaiki lewat verifikasi crop
    per slot. Selalu verifikasi ulang sebelum mengevaluasi.
 
@@ -121,7 +123,7 @@ dan akurasi deteksi**. Baca dulu bagian "Status jujur" sebelum mengubah apa pun.
 | IMG_3062.jpg | gku1_gedung_b | ya | 3/5 kosong (benar) |
 | IMG_3247.jpg | gku1_gedung_c | ya | 3/5 kosong (benar) |
 | IMG_3004.jpg | gku1_pohon_a | ya | 0/4 kosong (benar) |
-| IMG_3007.jpg | gku1_pohon_b | ya | 2/5 kosong (benar) |
+| IMG_3007.jpg | gku1_pohon_b | ya | 1/5 kosong (benar) - 4 mobil + 1 kosong |
 | IMG_3043.jpg | (ditolak) | belum | perlu adegan/foto baru |
 | IMG_3023.jpg | (ditolak) | belum | perlu adegan/foto baru |
 
@@ -132,7 +134,7 @@ IMG_3050.jpg,gku1_gedung_a,terisi,terisi,kosong,kosong,kosong,
 IMG_3062.jpg,gku1_gedung_b,kosong,kosong,terisi,kosong,terisi,
 IMG_3247.jpg,gku1_gedung_c,kosong,kosong,kosong,terisi,terisi
 IMG_3004.jpg,gku1_pohon_a,terisi,terisi,terisi,terisi,,
-IMG_3007.jpg,gku1_pohon_b,terisi,terisi,kosong,terisi,kosong
+IMG_3007.jpg,gku1_pohon_b,terisi,terisi,terisi,kosong,terisi
 ```
 
 ---
@@ -193,7 +195,7 @@ python -m src.database build --database data/database
 - `ground_feature_frac = 0.45` (registrasi area tanah)
 - `use_snap = True`, `snap_search = 45`, `snap_v_thresh = 195`
 - `contrast_low = 0.20`, `contrast_high = 0.26`, `contrast_weight = 1.6`
-- `texture_threshold = 0.35` (plateau sensitivitas 0.25-0.35 = 100%)
+- `texture_threshold = 0.35` (plateau sensitivitas 0.25-0.40 = 100%)
 - Baseline (`BASELINE`) mematikan registrasi, median, blur, CLAHE, morfologi,
   **dan snap** agar benar-benar paling sederhana.
 
@@ -252,22 +254,23 @@ python -m src.database build --database data/database
 
 | Versi | Akurasi | F1 makro | TP | FP | FN | TN |
 |---|---|---|---|---|---|---|
-| baseline | 83.33% | 82.86% | 12 | 3 | 1 | 8 |
-| usulan | 100.00% | 100.00% | 13 | 0 | 0 | 11 |
-| pembanding_bgsub | 62.50% | 59.01% | 4 | 0 | 9 | 11 |
-| pembanding_bgsub_tanpa_median | 66.67% | 64.44% | 5 | 0 | 8 | 11 |
-| ablasi_tanpa_registrasi | 83.33% | 82.22% | 13 | 4 | 0 | 7 |
-| ablasi_tanpa_tepi | 100.00% | 100.00% | 13 | 0 | 0 | 11 |
-| ablasi_tanpa_warna | 100.00% | 100.00% | 13 | 0 | 0 | 11 |
-| ablasi_tanpa_clahe | 100.00% | 100.00% | 13 | 0 | 0 | 11 |
-| ablasi_tanpa_blur | 79.17% | 77.23% | 13 | 5 | 0 | 6 |
+| baseline | 87.50% | 86.34% | 14 | 3 | 0 | 7 |
+| usulan | 100.00% | 100.00% | 14 | 0 | 0 | 10 |
+| pembanding_bgsub | 58.33% | 55.56% | 4 | 0 | 10 | 10 |
+| pembanding_bgsub_tanpa_median | 62.50% | 60.80% | 5 | 0 | 9 | 10 |
+| ablasi_tanpa_registrasi | 91.67% | 91.11% | 14 | 2 | 0 | 8 |
+| ablasi_tanpa_tepi | 100.00% | 100.00% | 14 | 0 | 0 | 10 |
+| ablasi_tanpa_warna | 100.00% | 100.00% | 14 | 0 | 0 | 10 |
+| ablasi_tanpa_clahe | 100.00% | 100.00% | 14 | 0 | 0 | 10 |
+| ablasi_tanpa_blur | 79.17% | 75.76% | 14 | 5 | 0 | 5 |
 
-Catatan: kini **5 foto / 24 slot** (`IMG_3007` ditambahkan; mobil olive di ujung
-kanan sengaja di luar ROI karena bay-nya tidak tampak penuh). Ambang
-`texture_threshold = 0.35` (plateau 0.25-0.35 = 100%; 0.40 mulai gagal pada
-mobil silver). Angka 100% ini pada sampel kecil dan **belum** mencerminkan
+Catatan: kini **5 foto / 24 slot**. `IMG_3007` (gku1_pohon_b) = 5 bay sesuai
+marka: Xpander, Daihatsu, silver, **kosong**, olive (mobil olive di ujung kanan
+ikut dihitung walau terpotong; 4 mobil + 1 kosong). Ambang
+`texture_threshold = 0.35` (plateau 0.25-0.40 = 100%; mulai 0.45 FN pada olive
+~0.42). Angka 100% ini pada sampel kecil dan **belum** mencerminkan
 generalisasi. Overlay tetap perlu diaudit visual per foto. Baseline mematikan
-snap; ablasi kini bermakna (tanpa registrasi 83.33%, tanpa blur 79.17%).
+snap; ablasi kini bermakna (tanpa registrasi 91.67%, tanpa blur 79.17%).
 Baris `pembanding_bgsub_tanpa_median` adalah **pembanding** (bgsub tanpa
 median), bukan ablasi metode usulan -- metode tekstur tidak memakai median.
 

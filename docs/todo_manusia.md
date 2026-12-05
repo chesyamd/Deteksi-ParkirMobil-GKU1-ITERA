@@ -12,7 +12,7 @@ Daftar ini sengaja dipisahkan dari kode. Kerjakan setelah foto tersedia.
 - [ ] Kalibrasi ROI manual per adegan (`tools/roi_editor.py`).
       ROI `gedung_a/b/c` & `pohon_a` sudah terukur dan dicek cocok marka;
       `gku1_pohon_c` masih draf (belum ada foto uji ber-GT).
-- [x] Tentukan ambang `texture_threshold` final (0.35; plateau 0.25-0.35 = 100%,
+- [x] Tentukan ambang `texture_threshold` final (0.35; plateau 0.25-0.40 = 100%,
       contrast_low=0.20, high=0.26).
 - [x] Cek ROI (`tools/preview_roi.py`).
 - [ ] Labeli `data/ground_truth/ground_truth.csv` (5 foto sudah; butuh pelabel
