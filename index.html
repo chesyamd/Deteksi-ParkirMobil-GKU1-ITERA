@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deteksi Slot Parkir GKU 1 ITERA</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #131a2e;
+    --panel-2: #1b2440;
+    --text: #eef2ff;
+    --muted: #95a0c0;
+    --accent: #5b8cff;
+    --free: #2ecc8f;
+    --occ: #ff5c72;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 15% -10%, #1a2444 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .hero { padding: 40px clamp(16px, 5vw, 64px) 16px; }
+  .eyebrow {
+    margin: 0 0 8px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  h1 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 40px); line-height: 1.1; }
+  .note { margin: 0; color: var(--muted); max-width: 70ch; }
+  .viewbar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 0 clamp(16px, 5vw, 64px);
+    border-bottom: 1px solid #1c2540;
+    position: sticky;
+    top: 0;
+    background: rgba(11, 16, 32, .88);
+    backdrop-filter: blur(8px);
+    z-index: 10;
+  }
+  .tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color .15s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); border-bottom-color: var(--accent); }
+  .studio { padding: 24px clamp(16px, 5vw, 64px) 56px; max-width: 1200px; margin: 0 auto; }
+  .viewer { display: grid; gap: 18px; }
+  .upload {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px dashed #2f3c66;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .upload label {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: filter .15s;
+  }
+  .upload label:hover { filter: brightness(1.1); }
+  .upload input[type=file] { display: none; }
+  .upload .status { color: var(--muted); font-size: 13px; }
+  .upload .status.ok { color: var(--free); }
+  .upload .status.err { color: var(--occ); }
+  .download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid #2f3c66;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    transition: border-color .15s, background .15s;
+  }
+  .download:hover { border-color: var(--accent); background: #24305a; }
+  .empty {
+    background: var(--panel);
+    border: 1px dashed #2f3c66;
+    border-radius: var(--radius);
+    padding: 56px 24px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .empty strong { display: block; color: var(--text); font-size: 18px; margin-bottom: 6px; }
+  .result { display: grid; gap: 18px; }
+  .stage { background: var(--panel); border-radius: var(--radius); padding: 14px; }
+  .compare {
+    --pos: 50%;
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #05070f;
+    user-select: none;
+  }
+  .compare .layer {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .compare .overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .compare .divider {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    background: #fff;
+    box-shadow: 0 0 12px rgba(255,255,255,.6);
+    pointer-events: none;
+  }
+  .compare .divider::after {
+    content: "DRAG";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    color: #0b1020;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    margin: 14px 0 4px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--panel-2);
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--accent);
+  }
+  .slider::-moz-range-track { height: 6px; border-radius: 999px; background: var(--panel-2); }
+  .slider::-moz-range-thumb { width: 14px; height: 14px; border: 3px solid var(--accent); border-radius: 50%; background: #fff; }
+  .controls { display: flex; gap: 10px; margin-top: 10px; }
+  .controls button {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-2);
+    background: var(--panel-2);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .controls button:hover { background: #24305a; border-color: var(--accent); }
+  .meta { background: var(--panel); border-radius: var(--radius); padding: 20px; }
+  .metahead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+  .metahead h2 { margin: 0; font-size: 22px; }
+  .metahead .scene { color: var(--muted); font-size: 13px; }
+  .metahead .download-link {
+    margin-left: auto;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .metahead .download-link:hover { text-decoration: underline; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+  .stat {
+    background: var(--panel-2);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat span { font-size: 26px; font-weight: 700; }
+  .stat small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .stat.free span { color: var(--free); }
+  .stat.occ span { color: var(--occ); }
+  .slots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .slots li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    background: var(--panel-2);
+  }
+  .slots .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .slots .terisi .dot { background: var(--occ); }
+  .slots .kosong .dot { background: var(--free); }
+  .slots .score { color: var(--muted); }
+  .gallery-head { margin: 0 0 6px; font-size: 20px; }
+  .gallery-sub { margin: 0 0 18px; color: var(--muted); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    display: block;
+    background: var(--panel);
+    border: 1px solid transparent;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    color: var(--text);
+    transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .card .card-body { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 12px 14px; }
+  .card .t-id { font-weight: 600; }
+  .card .t-meta { color: var(--muted); font-size: 12px; }
+  footer { padding: 0 clamp(16px, 5vw, 64px) 40px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">GKU 1 ITERA</p>
+  <h1 id="title">Hasil Deteksi Slot Parkir</h1>
+  <p class="note" id="note"></p>
+</header>
+<nav class="viewbar" aria-label="Navigasi tampilan">
+  <button class="tab active" type="button" data-view="detect">Deteksi</button>
+  <button class="tab" type="button" data-view="gallery">Galeri</button>
+</nav>
+<main class="studio">
+  <section class="viewer" id="view-detect">
+    <div class="upload">
+      <label for="fileInput">Upload foto mentah</label>
+      <input id="fileInput" type="file" accept="image/*">
+      <span class="status" id="uploadStatus">Pilih foto mentah yang sudah diuji untuk melihat hasil deteksinya.</span>
+      <a class="download" id="downloadZip" href="assets/raw.zip" download>Unduh semua mentah (.zip)</a>
+    </div>
+    <div class="empty" id="emptyState">
+      <strong>Belum ada hasil</strong>
+      Upload foto mentah yang sudah diuji, hasil deteksinya akan muncul di sini.
+    </div>
+    <div class="result" id="result" hidden>
+      <div class="stage">
+        <div class="compare" id="compare">
+          <img class="layer" id="imgRaw" alt="Foto mentah">
+          <img class="layer overlay" id="imgOverlay" alt="Overlay hasil deteksi">
+          <div class="divider"></div>
+        </div>
+        <input class="slider" id="slider" type="range" min="0" max="100" value="50" aria-label="Geser perbandingan">
+        <div class="controls">
+          <button type="button" data-pos="0">Lihat foto asli</button>
+          <button type="button" data-pos="100">Lihat overlay</button>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="metahead">
+          <h2 id="photoId"></h2>
+          <span class="scene" id="scene"></span>
+          <a id="downloadRaw" class="download-link" href="#" download>Unduh foto mentah</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><span id="total">0</span><small>total slot</small></div>
+          <div class="stat free"><span id="free">0</span><small>kosong</small></div>
+          <div class="stat occ"><span id="occupied">0</span><small>terisi</small></div>
+        </div>
+        <ul class="slots" id="slots"></ul>
+      </div>
+    </div>
+  </section>
+  <section id="view-gallery" hidden>
+    <h2 class="gallery-head">Galeri foto uji</h2>
+    <p class="gallery-sub">Klik salah satu foto untuk melihat hasil deteksinya.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+<footer>
+  Data statis dari hasil evaluasi resmi. Overlay dibuat oleh pipeline deteksi slot parkir GKU 1 ITERA.
+</footer>
+<script src="data/manifest.js"></script>
+<script>
+  (function () {
+    var M = window.MANIFEST;
+    var grid = document.getElementById("grid");
+    var title = document.getElementById("title");
+    var note = document.getElementById("note");
+    var imgRaw = document.getElementById("imgRaw");
+    var imgOverlay = document.getElementById("imgOverlay");
+    var compare = document.getElementById("compare");
+    var slider = document.getElementById("slider");
+    var photoId = document.getElementById("photoId");
+    var scene = document.getElementById("scene");
+    var total = document.getElementById("total");
+    var free = document.getElementById("free");
+    var occupied = document.getElementById("occupied");
+    var slots = document.getElementById("slots");
+    var fileInput = document.getElementById("fileInput");
+    var uploadStatus = document.getElementById("uploadStatus");
+    var downloadRaw = document.getElementById("downloadRaw");
+    var viewDetect = document.getElementById("view-detect");
+    var viewGallery = document.getElementById("view-gallery");
+    var emptyState = document.getElementById("emptyState");
+    var result = document.getElementById("result");
+    var tabs = document.querySelectorAll(".tab");
+    var btnById = {};
+    var refHashes = {};
+    var hashesReady = Promise.resolve();
+
+    if (M) {
+      if (M.title) title.textContent = M.title;
+      if (M.note) note.textContent = M.note;
+    }
+
+    function showView(name) {
+      viewDetect.hidden = name !== "detect";
+      viewGallery.hidden = name !== "gallery";
+      Array.prototype.forEach.call(tabs, function (t) {
+        t.classList.toggle("active", t.dataset.view === name);
+      });
+    }
+
+    function setPos(p) {
+      compare.style.setProperty("--pos", p + "%");
+      slider.value = p;
+    }
+
+    function renderSlots(photo) {
+      slots.innerHTML = "";
+      photo.slots.forEach(function (s) {
+        var li = document.createElement("li");
+        li.className = s.status;
+        var dot = document.createElement("span");
+        dot.className = "dot";
+        var label = document.createElement("span");
+        label.textContent = s.name + " - " + s.status;
+        var score = document.createElement("span");
+        score.className = "score";
+        score.textContent = Number(s.score).toFixed(3);
+        li.appendChild(dot);
+        li.appendChild(label);
+        li.appendChild(score);
+        slots.appendChild(li);
+      });
+    }
+
+    function select(photo) {
+      var activeBtn = btnById[photo.id];
+      if (activeBtn) activeBtn.classList.add("active");
+      imgRaw.src = photo.raw;
+      imgOverlay.src = photo.overlay;
+      imgRaw.alt = "Foto mentah " + photo.id;
+      imgOverlay.alt = "Overlay deteksi " + photo.id;
+      photoId.textContent = photo.id;
+      scene.textContent = photo.scene;
+      downloadRaw.href = photo.raw;
+      downloadRaw.download = photo.id + ".jpg";
+      downloadRaw.textContent = "Unduh " + photo.id + ".jpg";
+      total.textContent = photo.total;
+      free.textContent = photo.free;
+      occupied.textContent = photo.occupied;
+      renderSlots(photo);
+      setPos(50);
+      emptyState.hidden = true;
+      result.hidden = false;
+    }
+
+    function buildGallery() {
+      grid.innerHTML = "";
+      M.photos.forEach(function (photo) {
+        var card = document.createElement("button");
+        card.type = "button";
+        card.className = "card";
+        var img = document.createElement("img");
+        img.src = photo.raw;
+        img.alt = "Foto uji " + photo.id;
+        img.loading = "lazy";
+        var body = document.createElement("div");
+        body.className = "card-body";
+        var id = document.createElement("span");
+        id.className = "t-id";
+        id.textContent = photo.id;
+        var meta = document.createElement("span");
+        meta.className = "t-meta";
+        meta.textContent = photo.free + "/" + photo.total + " kosong";
+        body.appendChild(id);
+        body.appendChild(meta);
+        card.appendChild(img);
+        card.appendChild(body);
+        card.addEventListener("click", function () {
+          select(photo);
+          showView("detect");
+        });
+        btnById[photo.id] = card;
+        grid.appendChild(card);
+      });
+    }
+
+    function loadImage(src) {
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function dHash(img) {
+      var c = document.createElement("canvas");
+      c.width = 9; c.height = 8;
+      var ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0, 9, 8);
+      var d = ctx.getImageData(0, 0, 9, 8).data;
+      var bits = "";
+      for (var y = 0; y < 8; y++) {
+        for (var x = 0; x < 8; x++) {
+          var i = (y * 9 + x) * 4;
+          var l1 = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
+          var l2 = d[i + 4] * 0.299 + d[i + 5] * 0.587 + d[i + 6] * 0.114;
+          bits += l1 > l2 ? "1" : "0";
+        }
+      }
+      return bits;
+    }
+
+    function hamming(a, b) {
+      var n = 0;
+      for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) n++;
+      return n;
+    }
+
+    function setStatus(msg, kind) {
+      uploadStatus.textContent = msg;
+      uploadStatus.className = "status" + (kind ? " " + kind : "");
+    }
+
+    function fileToImage(file) {
+      return new Promise(function (resolve, reject) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("gagal baca gambar")); };
+        img.src = url;
+      });
+    }
+
+    function matchByFilename(name) {
+      var base = name.replace(/\.[^.]+$/, "");
+      for (var i = 0; i < M.photos.length; i++) {
+        if (M.photos[i].id === base) return M.photos[i];
+      }
+      return null;
+    }
+
+    function handleUpload(file) {
+      if (!file || !/^image\//.test(file.type)) {
+        setStatus("File harus berupa gambar.", "err");
+        return;
+      }
+      var byName = matchByFilename(file.name);
+      if (byName) {
+        select(byName);
+        setStatus("Cocok: " + byName.id + " (berdasarkan nama file).", "ok");
+        return;
+      }
+      setStatus("Sedang mencocokkan " + file.name + " ...", "");
+      hashesReady.then(function () {
+        return fileToImage(file);
+      }).then(function (img) {
+        var target = dHash(img);
+        var best = null, bestDist = 999;
+        M.photos.forEach(function (p) {
+          if (!refHashes[p.id]) return;
+          var dist = hamming(target, refHashes[p.id]);
+          if (dist < bestDist) { bestDist = dist; best = p; }
+        });
+        if (best && bestDist <= 12) {
+          select(best);
+          setStatus("Cocok: " + best.id + " (kemiripan " + (64 - bestDist) + "/64).", "ok");
+        } else {
+          setStatus("Foto tidak dikenali. Saat ini hanya 5 foto uji yang punya hasil.", "err");
+        }
+      }).catch(function () {
+        setStatus("Gagal membaca gambar. Coba file lain.", "err");
+      });
+    }
+
+    function computeHashes() {
+      hashesReady = Promise.all(M.photos.map(function (p) {
+        return loadImage(p.raw).then(function (img) {
+          try { refHashes[p.id] = dHash(img); } catch (e) {}
+        }).catch(function () {});
+      }));
+    }
+
+    Array.prototype.forEach.call(tabs, function (t) {
+      t.addEventListener("click", function () { showView(t.dataset.view); });
+    });
+
+    fileInput.addEventListener("change", function () {
+      if (fileInput.files && fileInput.files[0]) {
+        handleUpload(fileInput.files[0]);
+        showView("detect");
+      }
+    });
+
+    slider.addEventListener("input", function () { setPos(slider.value); });
+    Array.prototype.forEach.call(document.querySelectorAll(".controls button"), function (b) {
+      b.addEventListener("click", function () { setPos(Number(b.dataset.pos)); });
+    });
+
+    if (M && M.photos && M.photos.length) {
+      buildGallery();
+      computeHashes();
+    }
+  })();
+</script>
+</body>
+</html>
