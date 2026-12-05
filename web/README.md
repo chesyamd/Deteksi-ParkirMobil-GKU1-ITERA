@@ -90,9 +90,10 @@ pencocokan tetap jalan lewat nama file.
    <https://app.netlify.com/drop>, seret folder `web/` ke halaman itu, dapat URL
    publik.
 2. **Vercel**: import repo, set Output Directory = `web`.
-3. **GitHub Pages**: repo harus publik; isi `web/` perlu ditaruh di root atau
-   `/docs`, lalu aktifkan di Settings > Pages. (Netlify lebih simpel karena
-   tidak mengubah struktur repo.)
+3. **GitHub Pages** (sudah disiapkan via Actions): buka
+   `Settings > Pages > Build and deployment > Source`, pilih **GitHub Actions**.
+   Setelah itu tiap push ke `web/` otomatis ter-deploy ke
+   <https://chesyamd.github.io/Deteksi-ParkirMobil-GKU1-ITERA/>.
 
 ## Kalau overlay diperbarui
 
