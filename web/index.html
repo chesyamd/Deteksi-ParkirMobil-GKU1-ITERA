@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deteksi Slot Parkir GKU 1 ITERA</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #131a2e;
+    --panel-2: #1b2440;
+    --text: #eef2ff;
+    --muted: #95a0c0;
+    --accent: #5b8cff;
+    --free: #2ecc8f;
+    --occ: #ff5c72;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 15% -10%, #1a2444 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .hero { padding: 40px clamp(16px, 5vw, 64px) 8px; }
+  .eyebrow {
+    margin: 0 0 8px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  h1 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 40px); line-height: 1.1; }
+  .note { margin: 0; color: var(--muted); max-width: 70ch; }
+  .studio {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 24px;
+    padding: 24px clamp(16px, 5vw, 64px) 56px;
+    align-items: start;
+  }
+  .rail { display: grid; gap: 10px; position: sticky; top: 16px; }
+  .thumb {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .15s, background .15s, transform .15s;
+  }
+  .thumb:hover { background: var(--panel-2); transform: translateX(2px); }
+  .thumb.active { border-color: var(--accent); background: var(--panel-2); }
+  .thumb img { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; display: block; }
+  .thumb .t-id { font-weight: 600; font-size: 14px; }
+  .thumb .t-meta { color: var(--muted); font-size: 12px; }
+  .viewer { display: grid; gap: 18px; }
+  .stage { background: var(--panel); border-radius: var(--radius); padding: 14px; }
+  .compare {
+    --pos: 50%;
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #05070f;
+    user-select: none;
+  }
+  .compare .layer {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .compare .overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .compare .divider {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    background: #fff;
+    box-shadow: 0 0 12px rgba(255,255,255,.6);
+    pointer-events: none;
+  }
+  .compare .divider::after {
+    content: "DRAG";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    color: #0b1020;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    margin: 14px 0 4px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--panel-2);
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--accent);
+  }
+  .slider::-moz-range-track { height: 6px; border-radius: 999px; background: var(--panel-2); }
+  .slider::-moz-range-thumb { width: 14px; height: 14px; border: 3px solid var(--accent); border-radius: 50%; background: #fff; }
+  .controls { display: flex; gap: 10px; margin-top: 10px; }
+  .controls button {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-2);
+    background: var(--panel-2);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .controls button:hover { background: #24305a; border-color: var(--accent); }
+  .meta { background: var(--panel); border-radius: var(--radius); padding: 20px; }
+  .metahead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+  .metahead h2 { margin: 0; font-size: 22px; }
+  .metahead .scene { color: var(--muted); font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+  .stat {
+    background: var(--panel-2);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat span { font-size: 26px; font-weight: 700; }
+  .stat small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .stat.free span { color: var(--free); }
+  .stat.occ span { color: var(--occ); }
+  .slots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .slots li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    background: var(--panel-2);
+  }
+  .slots .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .slots .terisi .dot { background: var(--occ); }
+  .slots .kosong .dot { background: var(--free); }
+  .slots .score { color: var(--muted); }
+  footer { padding: 0 clamp(16px, 5vw, 64px) 40px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 820px) {
+    .studio { grid-template-columns: 1fr; }
+    .rail { position: static; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .thumb { grid-template-columns: 52px 1fr; }
+    .thumb img { width: 52px; height: 40px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">GKU 1 ITERA</p>
+  <h1 id="title">Hasil Deteksi Slot Parkir</h1>
+  <p class="note" id="note"></p>
+</header>
+<main class="studio">
+  <aside class="rail" id="rail" aria-label="Daftar foto uji"></aside>
+  <section class="viewer">
+    <div class="stage">
+      <div class="compare" id="compare">
+        <img class="layer" id="imgRaw" alt="Foto mentah">
+        <img class="layer overlay" id="imgOverlay" alt="Overlay hasil deteksi">
+        <div class="divider"></div>
+      </div>
+      <input class="slider" id="slider" type="range" min="0" max="100" value="50" aria-label="Geser perbandingan">
+      <div class="controls">
+        <button type="button" data-pos="0">Lihat foto asli</button>
+        <button type="button" data-pos="100">Lihat overlay</button>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="metahead">
+        <h2 id="photoId"></h2>
+        <span class="scene" id="scene"></span>
+      </div>
+      <div class="stats">
+        <div class="stat"><span id="total">0</span><small>total slot</small></div>
+        <div class="stat free"><span id="free">0</span><small>kosong</small></div>
+        <div class="stat occ"><span id="occupied">0</span><small>terisi</small></div>
+      </div>
+      <ul class="slots" id="slots"></ul>
+    </div>
+  </section>
+</main>
+<footer>
+  Data statis dari hasil evaluasi resmi. Overlay dibuat oleh pipeline deteksi slot parkir GKU 1 ITERA.
+</footer>
+<script src="data/manifest.js"></script>
+<script>
+  (function () {
+    var M = window.MANIFEST;
+    var rail = document.getElementById("rail");
+    var title = document.getElementById("title");
+    var note = document.getElementById("note");
+    var imgRaw = document.getElementById("imgRaw");
+    var imgOverlay = document.getElementById("imgOverlay");
+    var compare = document.getElementById("compare");
+    var slider = document.getElementById("slider");
+    var photoId = document.getElementById("photoId");
+    var scene = document.getElementById("scene");
+    var total = document.getElementById("total");
+    var free = document.getElementById("free");
+    var occupied = document.getElementById("occupied");
+    var slots = document.getElementById("slots");
+
+    if (M) {
+      if (M.title) title.textContent = M.title;
+      if (M.note) note.textContent = M.note;
+    }
+
+    function setPos(p) {
+      compare.style.setProperty("--pos", p + "%");
+      slider.value = p;
+    }
+
+    function renderSlots(photo) {
+      slots.innerHTML = "";
+      photo.slots.forEach(function (s) {
+        var li = document.createElement("li");
+        li.className = s.status;
+        var dot = document.createElement("span");
+        dot.className = "dot";
+        var label = document.createElement("span");
+        label.textContent = s.name + " - " + s.status;
+        var score = document.createElement("span");
+        score.className = "score";
+        score.textContent = Number(s.score).toFixed(3);
+        li.appendChild(dot);
+        li.appendChild(label);
+        li.appendChild(score);
+        slots.appendChild(li);
+      });
+    }
+
+    function select(photo, btn) {
+      Array.prototype.forEach.call(rail.children, function (el) {
+        el.classList.remove("active");
+      });
+      if (btn) btn.classList.add("active");
+      imgRaw.src = photo.raw;
+      imgOverlay.src = photo.overlay;
+      imgRaw.alt = "Foto mentah " + photo.id;
+      imgOverlay.alt = "Overlay deteksi " + photo.id;
+      photoId.textContent = photo.id;
+      scene.textContent = photo.scene;
+      total.textContent = photo.total;
+      free.textContent = photo.free;
+      occupied.textContent = photo.occupied;
+      renderSlots(photo);
+      setPos(50);
+    }
+
+    function buildRail() {
+      rail.innerHTML = "";
+      M.photos.forEach(function (photo, index) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "thumb";
+        var img = document.createElement("img");
+        img.src = photo.raw;
+        img.alt = "Thumbnail " + photo.id;
+        img.loading = "lazy";
+        var info = document.createElement("div");
+        var id = document.createElement("div");
+        id.className = "t-id";
+        id.textContent = photo.id;
+        var meta = document.createElement("div");
+        meta.className = "t-meta";
+        meta.textContent = photo.free + "/" + photo.total + " kosong";
+        info.appendChild(id);
+        info.appendChild(meta);
+        btn.appendChild(img);
+        btn.appendChild(info);
+        btn.addEventListener("click", function () { select(photo, btn); });
+        rail.appendChild(btn);
+        if (index === 0) select(photo, btn);
+      });
+    }
+
+    slider.addEventListener("input", function () { setPos(slider.value); });
+    Array.prototype.forEach.call(document.querySelectorAll(".controls button"), function (b) {
+      b.addEventListener("click", function () { setPos(Number(b.dataset.pos)); });
+    });
+
+    if (M && M.photos && M.photos.length) buildRail();
+  })();
+</script>
+</body>
+</html>
