@@ -86,6 +86,29 @@
   .upload .status { color: var(--muted); font-size: 13px; }
   .upload .status.ok { color: var(--free); }
   .upload .status.err { color: var(--occ); }
+  .download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid #2f3c66;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    transition: border-color .15s, background .15s;
+  }
+  .download:hover { border-color: var(--accent); background: #24305a; }
+  .metahead .download-link {
+    margin-left: auto;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .metahead .download-link:hover { text-decoration: underline; }
   .stage { background: var(--panel); border-radius: var(--radius); padding: 14px; }
   .compare {
     --pos: 50%;
@@ -220,6 +243,7 @@
       <label for="fileInput">Upload foto mentah</label>
       <input id="fileInput" type="file" accept="image/*">
       <span class="status" id="uploadStatus">Pilih foto mentah yang sudah diuji untuk melihat hasil deteksinya.</span>
+      <a class="download" id="downloadZip" href="assets/raw.zip" download>Unduh semua mentah (.zip)</a>
     </div>
     <div class="stage">
       <div class="compare" id="compare">
@@ -237,6 +261,7 @@
       <div class="metahead">
         <h2 id="photoId"></h2>
         <span class="scene" id="scene"></span>
+        <a id="downloadRaw" class="download-link" href="#" download>Unduh foto mentah</a>
       </div>
       <div class="stats">
         <div class="stat"><span id="total">0</span><small>total slot</small></div>
@@ -269,6 +294,7 @@
     var slots = document.getElementById("slots");
     var fileInput = document.getElementById("fileInput");
     var uploadStatus = document.getElementById("uploadStatus");
+    var downloadRaw = document.getElementById("downloadRaw");
     var btnById = {};
     var refHashes = {};
     var hashesReady = Promise.resolve();
@@ -314,6 +340,9 @@
       imgOverlay.alt = "Overlay deteksi " + photo.id;
       photoId.textContent = photo.id;
       scene.textContent = photo.scene;
+      downloadRaw.href = photo.raw;
+      downloadRaw.download = photo.id + ".jpg";
+      downloadRaw.textContent = "Unduh " + photo.id + ".jpg";
       total.textContent = photo.total;
       free.textContent = photo.free;
       occupied.textContent = photo.occupied;

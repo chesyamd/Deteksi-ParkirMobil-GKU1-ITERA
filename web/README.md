@@ -46,6 +46,16 @@ Teman UI/UX cukup membaca `manifest.json` ini, lalu membuat tampilan sendiri
 (boleh pakai React/Vue/HTML apa pun). `index.html` hanya contoh baseline yang
 memakai `manifest.js`.
 
+## Unduh foto mentah
+
+- Tombol **"Unduh semua mentah (.zip)"** di bagian atas untuk mengunduh kelima
+  foto mentah sekaligus (`assets/raw.zip`).
+- Tautan **"Unduh <id>.jpg"** di panel hasil untuk mengunduh foto mentah yang
+  sedang ditampilkan.
+
+Pengunjung bisa mengunduh foto mentah, lalu meng-upload-nya lagi untuk mencoba
+alur input → output.
+
 ## Cara kerja input upload
 
 1. Pengunjung klik **Upload foto mentah** lalu memilih foto.
