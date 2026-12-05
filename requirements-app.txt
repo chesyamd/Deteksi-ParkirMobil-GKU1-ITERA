@@ -1,2 +1,6 @@
 # Dependensi khusus aplikasi demo
 streamlit>=1.30
+opencv-python-headless>=4.8.0
+numpy>=1.24.0
+pandas>=2.0.0
+Pillow>=10.0.0
